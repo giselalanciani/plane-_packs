@@ -1,0 +1,66 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@org/restaurant-a",
+  "projectType": "application",
+  "tags": ["type:app", "scope:restaurant-a"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "args": ["--mode=production"],
+        "command": "rsbuild build"
+      },
+      "dependsOn": ["^build"]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "args": ["--mode=development"],
+        "command": "rsbuild dev"
+      },
+      "continuous": true
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "args": ["--mode=production"],
+        "command": "rsbuild preview"
+      },
+      "dependsOn": ["build", "^build"],
+      "continuous": true
+    },
+    "inspect": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "command": "rsbuild inspect"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "command": "eslint ."
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "command": "vitest"
+      },
+      "dependsOn": ["^build"]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/restaurant-a",
+        "command": "tsc --build --emitDeclarationOnly"
+      },
+      "dependsOn": ["^typecheck"]
+    }
+  }
+}

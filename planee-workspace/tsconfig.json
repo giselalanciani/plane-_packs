@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/restaurant-a"
+    },
+    {
+      "path": "./libs/features/home"
+    },
+    {
+      "path": "./libs/shared/ui"
+    }
+  ]
+}
