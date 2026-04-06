@@ -1,7 +1,10 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
     "production": [
       "default",
       "!{projectRoot}/.eslintrc.json",
@@ -45,24 +48,18 @@
       }
     },
     {
-      "plugin": "@nx/vitest",
+      "plugin": "@nx/jest/plugin",
       "options": {
-        "testTargetName": "test",
-        "ciTargetName": "test-ci",
-        "testMode": "watch"
+        "testTargetName": "test"
       }
     },
-    {
-      "plugin": "@nx/playwright/plugin",
-      "options": {
-        "targetName": "e2e"
-      }
-    }
   ],
   "analytics": false,
   "targetDefaults": {
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": [
+        "^build"
+      ]
     }
   },
   "generators": {
@@ -79,7 +76,7 @@
       "library": {
         "style": "tailwind",
         "linter": "eslint",
-        "unitTestRunner": "vitest"
+        "unitTestRunner": "jest"
       }
     }
   }
