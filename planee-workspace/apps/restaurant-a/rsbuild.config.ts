@@ -17,7 +17,13 @@ export default defineConfig({
     port: 4200,
   },
   output: {
-    copy: [{ from: './src/favicon.ico' }, { from: './src/assets' }],
+    copy: [
+      { from: './src/favicon.ico' },
+      { from: './src/assets' },
+      { from: './src/manifest.webmanifest' },
+      { from: './src/service-worker.js' },
+      { from: './src/offline.html' },
+    ],
 
     target: 'web',
     distPath: {

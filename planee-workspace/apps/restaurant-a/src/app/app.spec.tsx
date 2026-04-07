@@ -1,22 +1,38 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import App from './app';
 
 describe('App', () => {
   /**
-   * Verifica que la app monta correctamente su árbol de rutas.
+   * Verifica que la app monta correctamente la carta de estación en la ruta principal.
    */
-  it('should render successfully', () => {
+  it('should render successfully', async () => {
     const { baseElement } = render(<App />);
+
     expect(baseElement).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'El Probador' })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
   });
 
   /**
-   * Verifica que la ruta raíz carga la feature Home.
+   * Verifica que la ruta raíz carga la experiencia real del menú en español por defecto.
    */
-  it('should render home feature title on root route', async () => {
+  it('should render the seasonal menu on the root route in Spanish by default', async () => {
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Bienvenido' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'El Probador' })).toBeTruthy();
+  });
+
+  /**
+   * Verifica que el cliente puede cambiar toda la experiencia al inglés.
+   */
+  it('should allow switching the seasonal menu experience to English', async () => {
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'English' }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'El Probador Seasonal Menu' })
+    ).toBeTruthy();
   });
 });
