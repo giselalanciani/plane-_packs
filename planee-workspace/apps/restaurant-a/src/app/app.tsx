@@ -11,12 +11,12 @@ const Home = lazy(() => import('@features/home'));
  */
 function AppLoadingFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-100 px-4 text-stone-900">
-      <div className="rounded-3xl border border-stone-300 bg-white/85 px-6 py-5 text-center shadow-xl shadow-rose-950/10">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-rose-900">
-          El Probador
+    <div className="flex min-h-screen items-center justify-center bg-brand-ink px-4 text-brand-mist">
+      <div className="rounded-[2rem] border border-brand-gold/25 bg-brand-surface/90 px-6 py-5 text-center shadow-glow backdrop-blur">
+        <p className="text-sm font-semibold uppercase tracking-[0.32em] text-brand-gold">
+          Carta de Estación
         </p>
-        <p className="mt-2 text-base text-stone-700">Cargando carta de estación…</p>
+        <p className="mt-2 text-base text-brand-sand">Preparando la experiencia gastronómica…</p>
       </div>
     </div>
   );
@@ -29,7 +29,7 @@ function AppLoadingFallback() {
 export function App() {
   return (
     <BrowserRouter>
-      <main className="min-h-screen bg-stone-100">
+      <main className="min-h-screen bg-brand-ink">
         <Suspense fallback={<AppLoadingFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />

@@ -9,6 +9,11 @@ export type HomeLanguage = 'es' | 'en';
 export type MenuCategoryId = 'starters' | 'mains' | 'desserts' | 'drinks';
 
 /**
+ * Paletas decorativas disponibles para presentar cada plato.
+ */
+export type MenuDishTone = 'garden' | 'sunset' | 'ocean' | 'earth' | 'berry' | 'cocoa';
+
+/**
  * Representa un plato individual dentro del menú.
  */
 export interface MenuDish {
@@ -16,6 +21,9 @@ export interface MenuDish {
   name: string;
   description: string;
   price: string;
+  badge: string;
+  visualHint: string;
+  tone: MenuDishTone;
 }
 
 /**
@@ -24,15 +32,66 @@ export interface MenuDish {
 export interface MenuCategory {
   id: MenuCategoryId;
   label: string;
+  description: string;
+  icon: string;
   items: MenuDish[];
+}
+
+/**
+ * Representa un bloque editorial de valor dentro de la experiencia.
+ */
+export interface HomeValue {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+}
+
+/**
+ * Contenido editorial para el hero principal.
+ */
+export interface HomeHeroContent {
+  eyebrow: string;
+  year: string;
+  titleLead: string;
+  titleAccent: string;
+  description: string;
+  menuCtaLabel: string;
+  bookingCtaLabel: string;
+}
+
+/**
+ * Contenido descriptivo de la propuesta gastronómica.
+ */
+export interface HomeIntroContent {
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  description: string;
+}
+
+/**
+ * Contenido mostrado en el footer y sección de reservas.
+ */
+export interface HomeFooterContent {
+  titleLead: string;
+  titleAccent: string;
+  note: string;
+  reservationsLabel: string;
+  reservationsPhone: string;
+  openingHours: string;
+  rights: string;
 }
 
 /**
  * Representa el contenido completo mostrado en la vista Home.
  */
 export interface HomeContent {
-  title: string;
-  subtitle: string;
+  restaurantName: string;
+  hero: HomeHeroContent;
+  intro: HomeIntroContent;
+  values: HomeValue[];
+  footer: HomeFooterContent;
   categories: MenuCategory[];
 }
 
@@ -42,6 +101,7 @@ export interface HomeContent {
 export interface HomeLanguageOption {
   code: HomeLanguage;
   label: string;
+  ariaLabel: string;
 }
 
 /**
@@ -52,6 +112,7 @@ export interface HomeViewModel {
   currentLanguage: HomeLanguage;
   availableLanguages: HomeLanguageOption[];
   currentCategoryId: MenuCategoryId;
+  activeCategory: MenuCategory;
   screenReaderDescription: string;
   onLanguageChange: (language: HomeLanguage) => void;
   onCategoryChange: (categoryId: MenuCategoryId) => void;

@@ -10,60 +10,142 @@ describe('useHome', () => {
   it('debe entregar el contenido del menú y permitir cambiar idioma y categoría', () => {
     const translations: Record<HomeLanguage, HomeContent> = {
       es: {
-        title: 'Menu El Probador',
-        subtitle: 'Carta del restaurante',
+        restaurantName: 'El Probador',
+        hero: {
+          eyebrow: 'Carta de Estación',
+          year: '2026',
+          titleLead: 'Carta de',
+          titleAccent: 'Estación',
+          description: 'Ingredientes frescos de temporada, sabores que inspiran cada servicio.',
+          menuCtaLabel: 'Ver carta',
+          bookingCtaLabel: 'Reservar mesa',
+        },
+        intro: {
+          eyebrow: 'Nuestra',
+          titleLead: 'Propuesta',
+          titleAccent: 'Gastronómica',
+          description: 'Cada plato celebra el producto en su mejor momento.',
+        },
+        values: [
+          {
+            id: 'signature-cuisine',
+            icon: '👨‍🍳',
+            title: 'Cocina de Autor',
+            description: 'Técnicas modernas aplicadas con respeto al producto.',
+          },
+        ],
+        footer: {
+          titleLead: 'Carta de',
+          titleAccent: 'Estación',
+          note: 'Experiencia gastronómica · 2026',
+          reservationsLabel: 'Reservas',
+          reservationsPhone: '+34 900 000 000',
+          openingHours: 'Lun – Dom · 13:00 – 16:00 · 20:00 – 23:30',
+          rights: '© 2026 · Todos los derechos reservados',
+        },
         categories: [
           {
             id: 'starters',
             label: 'Entradas',
+            description: 'Frescura para iniciar la experiencia.',
+            icon: '🌿',
             items: [
               {
-                id: 'bruschetta',
-                name: 'Bruschetta clásica',
-                description: 'Pan tostado, tomate fresco, ajo y albahaca.',
-                price: '$8.500',
+                id: 'gazpacho',
+                name: 'Gazpacho de Tomate y Albahaca',
+                description: 'Tomates maduros y albahaca fresca.',
+                price: '€ 9',
+                badge: 'Vegano',
+                visualHint: 'Tomate · Albahaca',
+                tone: 'garden',
               },
             ],
           },
           {
             id: 'drinks',
             label: 'Bebidas',
+            description: 'Mocktails y aguas para acompañar el menú.',
+            icon: '🍷',
             items: [
               {
-                id: 'limonada',
-                name: 'Limonada con menta y jengibre',
-                description: 'Preparada en el momento.',
-                price: '$5.900',
+                id: 'mocktail',
+                name: 'Citrus Tonic sin Alcohol',
+                description: 'Pomelo, limón y romero.',
+                price: '€ 7',
+                badge: 'Mocktail',
+                visualHint: 'Pomelo · Romero',
+                tone: 'ocean',
               },
             ],
           },
         ],
       },
       en: {
-        title: 'El Probador Menu',
-        subtitle: 'Restaurant menu',
+        restaurantName: 'El Probador',
+        hero: {
+          eyebrow: 'Seasonal Menu',
+          year: '2026',
+          titleLead: 'Seasonal',
+          titleAccent: 'Menu',
+          description: 'Fresh ingredients and warm flavours for each service.',
+          menuCtaLabel: 'View menu',
+          bookingCtaLabel: 'Book a table',
+        },
+        intro: {
+          eyebrow: 'Our',
+          titleLead: 'Gastronomic',
+          titleAccent: 'Proposal',
+          description: 'Each dish celebrates the product at its best moment.',
+        },
+        values: [
+          {
+            id: 'signature-cuisine',
+            icon: '👨‍🍳',
+            title: 'Signature Cuisine',
+            description: 'Technique and respect for every ingredient.',
+          },
+        ],
+        footer: {
+          titleLead: 'Seasonal',
+          titleAccent: 'Menu',
+          note: 'Gastronomic experience · 2026',
+          reservationsLabel: 'Reservations',
+          reservationsPhone: '+34 900 000 000',
+          openingHours: 'Mon – Sun · 13:00 – 16:00 · 20:00 – 23:30',
+          rights: '© 2026 · All rights reserved',
+        },
         categories: [
           {
             id: 'starters',
             label: 'Starters',
+            description: 'Fresh openings for the experience.',
+            icon: '🌿',
             items: [
               {
-                id: 'bruschetta',
-                name: 'Classic bruschetta',
-                description: 'Toasted bread, fresh tomato, garlic, and basil.',
-                price: '$8.500',
+                id: 'gazpacho',
+                name: 'Tomato and Basil Gazpacho',
+                description: 'Ripe tomatoes and fresh basil.',
+                price: '€ 9',
+                badge: 'Vegan',
+                visualHint: 'Tomato · Basil',
+                tone: 'garden',
               },
             ],
           },
           {
             id: 'drinks',
             label: 'Drinks',
+            description: 'Mocktails and waters for the menu.',
+            icon: '🍷',
             items: [
               {
-                id: 'lemonade',
-                name: 'Mint and ginger lemonade',
-                description: 'Freshly made to order.',
-                price: '$5.900',
+                id: 'mocktail',
+                name: 'Alcohol-Free Citrus Tonic',
+                description: 'Grapefruit, lemon and rosemary.',
+                price: '€ 7',
+                badge: 'Mocktail',
+                visualHint: 'Grapefruit · Rosemary',
+                tone: 'ocean',
               },
             ],
           },
@@ -77,25 +159,28 @@ describe('useHome', () => {
 
     const { result } = renderHook(() => useHome(mockService));
 
-    expect(result.current.content.title).toBe('Menu El Probador');
+    expect(result.current.content.hero.titleAccent).toBe('Estación');
     expect(result.current.content.categories).toHaveLength(2);
     expect(result.current.currentLanguage).toBe('es');
     expect(result.current.currentCategoryId).toBe('starters');
-    expect(result.current.screenReaderDescription).toContain('secciones');
+    expect(result.current.activeCategory.id).toBe('starters');
+    expect(result.current.availableLanguages[0]?.label).toBe('ES');
+    expect(result.current.screenReaderDescription).toContain('categorías');
 
     act(() => {
       result.current.onCategoryChange('drinks');
     });
 
     expect(result.current.currentCategoryId).toBe('drinks');
+    expect(result.current.activeCategory.id).toBe('drinks');
 
     act(() => {
       result.current.onLanguageChange('en');
     });
 
-    expect(result.current.content.title).toBe('El Probador Menu');
-    expect(result.current.content.subtitle).toBe('Restaurant menu');
+    expect(result.current.content.hero.titleLead).toBe('Seasonal');
+    expect(result.current.content.hero.bookingCtaLabel).toBe('Book a table');
     expect(result.current.currentLanguage).toBe('en');
-    expect(result.current.screenReaderDescription).toContain('section');
+    expect(result.current.screenReaderDescription).toContain('digital menu');
   });
 });

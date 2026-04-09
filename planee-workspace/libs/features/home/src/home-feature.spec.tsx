@@ -4,19 +4,20 @@ import { HomeFeature } from './home-feature';
 
 describe('HomeFeature', () => {
   /**
-   * Verifica que el feature compone una carta simple con secciones e ítems en español.
+   * Verifica que el feature compone la experiencia gastronómica bilingüe en español por defecto.
    */
-  it('debe renderizar la landing de El Probador con su menú por secciones', () => {
+  it('debe renderizar la carta estacional con CTA y categoría inicial', () => {
     render(<HomeFeature />);
 
     expect(
       screen.getByRole('heading', {
-        name: 'Menu El Probador',
+        name: 'Carta de Estación',
+        level: 1,
       })
     ).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Entradas' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Principales' })).toBeTruthy();
-    expect(screen.getByText('Bruschetta clásica')).toBeTruthy();
+    expect(screen.getByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
   });
 
   /**
@@ -29,8 +30,10 @@ describe('HomeFeature', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'El Probador Menu',
+        name: 'Seasonal Menu',
+        level: 1,
       })
     ).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Book a table' })).toBeTruthy();
   });
 });

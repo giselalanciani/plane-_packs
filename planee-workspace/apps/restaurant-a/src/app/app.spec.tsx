@@ -10,7 +10,9 @@ describe('App', () => {
     const { baseElement } = render(<App />);
 
     expect(baseElement).toBeTruthy();
-    expect(await screen.findByRole('heading', { name: 'El Probador' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Carta de Estación', level: 1 })
+    ).toBeTruthy();
     expect(await screen.findByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
   });
 
@@ -20,7 +22,10 @@ describe('App', () => {
   it('should render the seasonal menu on the root route in Spanish by default', async () => {
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'El Probador' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Carta de Estación', level: 1 })
+    ).toBeTruthy();
+    expect(await screen.findByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
   });
 
   /**
@@ -32,7 +37,8 @@ describe('App', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'English' }));
 
     expect(
-      await screen.findByRole('heading', { name: 'El Probador Seasonal Menu' })
+      await screen.findByRole('heading', { name: 'Seasonal Menu', level: 1 })
     ).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Book a table' })).toBeTruthy();
   });
 });

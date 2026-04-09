@@ -4,13 +4,13 @@ describe('getHomeContent', () => {
   /**
    * Verifica que el servicio devuelve la estructura real de la carta de estación en español.
    */
-  it('debe devolver el contenido esperado para El Probador en español', () => {
+  it('debe devolver el contenido editorial esperado para El Probador en español', () => {
     const result = getHomeContent('es');
 
-    expect(result.title).toBe('Menu El Probador');
-    expect(result.subtitle).toBe('Carta del restaurante');
+    expect(result.restaurantName).toBe('El Probador');
+    expect(result.hero.titleAccent).toBe('Estación');
     expect(result.categories.length).toBeGreaterThan(0);
-    expect(result.categories[0].items[0]?.name).toContain('Bruschetta');
+    expect(result.categories[0].items[0]?.name).toContain('Gazpacho');
   });
 
   /**
@@ -19,7 +19,8 @@ describe('getHomeContent', () => {
   it('debe exponer getHomeContent desde el servicio concreto en inglés', () => {
     const result = homeContentService.getHomeContent('en');
 
-    expect(result.title).toBe('El Probador Menu');
-    expect(result.subtitle).toBe('Restaurant menu');
+    expect(result.hero.titleLead).toBe('Seasonal');
+    expect(result.footer.reservationsLabel).toBe('Reservations');
+    expect(result.categories[1]?.items[0]?.name).toContain('Steamed Hake');
   });
 });

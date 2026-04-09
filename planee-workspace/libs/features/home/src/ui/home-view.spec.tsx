@@ -4,9 +4,9 @@ import { HomeView } from './home-view';
 
 describe('HomeView', () => {
   /**
-    * Verifica que la UI presenta una carta simple con secciones e ítems.
+   * Verifica que la UI presenta hero, categorías y platos del menú editorial.
    */
-  it('debe renderizar título, categorías y platos del menú', () => {
+  it('debe renderizar título, CTA y categoría activa del menú', () => {
     const onLanguageChange = jest.fn();
     const onCategoryChange = jest.fn();
 
@@ -14,30 +14,77 @@ describe('HomeView', () => {
       <HomeView
         viewModel={{
           content: {
-            title: 'Menu El Probador',
-            subtitle: 'Carta del restaurante',
+            restaurantName: 'El Probador',
+            hero: {
+              eyebrow: 'Carta de Estación',
+              year: '2026',
+              titleLead: 'Carta de',
+              titleAccent: 'Estación',
+              description: 'Ingredientes frescos de temporada, sabores que inspiran cada servicio.',
+              menuCtaLabel: 'Ver carta',
+              bookingCtaLabel: 'Reservar mesa',
+            },
+            intro: {
+              eyebrow: 'Nuestra',
+              titleLead: 'Propuesta',
+              titleAccent: 'Gastronómica',
+              description: 'Cada plato celebra el producto en su mejor momento.',
+            },
+            values: [
+              {
+                id: 'signature-cuisine',
+                icon: '👨‍🍳',
+                title: 'Cocina de Autor',
+                description: 'Técnicas modernas aplicadas con respeto al producto.',
+              },
+              {
+                id: 'seasonal-rhythm',
+                icon: '🍃',
+                title: 'Temporada',
+                description: 'La carta cambia junto con las estaciones.',
+              },
+            ],
+            footer: {
+              titleLead: 'Carta de',
+              titleAccent: 'Estación',
+              note: 'Experiencia gastronómica · 2026',
+              reservationsLabel: 'Reservas',
+              reservationsPhone: '+34 900 000 000',
+              openingHours: 'Lun – Dom · 13:00 – 16:00 · 20:00 – 23:30',
+              rights: '© 2026 · Todos los derechos reservados',
+            },
             categories: [
               {
                 id: 'starters',
                 label: 'Entradas',
+                description: 'Frescura y contraste para iniciar la experiencia.',
+                icon: '🌿',
                 items: [
                   {
-                    id: 'bruschetta',
-                    name: 'Bruschetta clásica',
-                    description: 'Pan tostado, tomate fresco, ajo y albahaca.',
-                    price: '$8.500',
+                    id: 'gazpacho',
+                    name: 'Gazpacho de Tomate y Albahaca',
+                    description: 'Tomates maduros, albahaca fresca y aceite de oliva.',
+                    price: '€ 9',
+                    badge: 'Vegano',
+                    visualHint: 'Tomate · Albahaca',
+                    tone: 'garden',
                   },
                 ],
               },
               {
                 id: 'drinks',
                 label: 'Bebidas',
+                description: 'Mocktails y aguas para acompañar el servicio.',
+                icon: '🍷',
                 items: [
                   {
-                    id: 'limonada',
-                    name: 'Limonada con menta y jengibre',
-                    description: 'Preparada en el momento.',
-                    price: '$5.900',
+                    id: 'mocktail',
+                    name: 'Citrus Tonic sin Alcohol',
+                    description: 'Pomelo, limón y romero con final perfumado.',
+                    price: '€ 7',
+                    badge: 'Mocktail',
+                    visualHint: 'Pomelo · Romero',
+                    tone: 'ocean',
                   },
                 ],
               },
@@ -45,10 +92,27 @@ describe('HomeView', () => {
           },
           currentLanguage: 'es',
           availableLanguages: [
-            { code: 'es', label: 'Español' },
-            { code: 'en', label: 'English' },
+            { code: 'es', label: 'ES', ariaLabel: 'Español' },
+            { code: 'en', label: 'EN', ariaLabel: 'English' },
           ],
           currentCategoryId: 'starters',
+          activeCategory: {
+            id: 'starters',
+            label: 'Entradas',
+            description: 'Frescura y contraste para iniciar la experiencia.',
+            icon: '🌿',
+            items: [
+              {
+                id: 'gazpacho',
+                name: 'Gazpacho de Tomate y Albahaca',
+                description: 'Tomates maduros, albahaca fresca y aceite de oliva.',
+                price: '€ 9',
+                badge: 'Vegano',
+                visualHint: 'Tomate · Albahaca',
+                tone: 'garden',
+              },
+            ],
+          },
           screenReaderDescription: 'Carta digital accesible con navegación por categorías.',
           onLanguageChange,
           onCategoryChange,
@@ -58,11 +122,12 @@ describe('HomeView', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Menu El Probador',
+        name: 'Carta de Estación',
+        level: 1,
       })
     ).toBeTruthy();
-    expect(screen.getByText('Carta del restaurante')).toBeTruthy();
-    expect(screen.getAllByText('Bruschetta clásica').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
+    expect(screen.getByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Bebidas' }));
     expect(onCategoryChange).toHaveBeenCalledWith('drinks');

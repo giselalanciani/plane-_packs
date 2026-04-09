@@ -10,8 +10,8 @@ import {
 } from '../types/home.types';
 
 const HOME_LANGUAGE_OPTIONS: HomeLanguageOption[] = [
-  { code: 'es', label: 'Español' },
-  { code: 'en', label: 'English' },
+  { code: 'es', label: 'ES', ariaLabel: 'Español' },
+  { code: 'en', label: 'EN', ariaLabel: 'English' },
 ];
 
 /**
@@ -58,16 +58,19 @@ export function useHome(
     const safeCategoryId = content.categories.some(({ id }) => id === currentCategoryId)
       ? currentCategoryId
       : (content.categories[0]?.id ?? 'starters');
+    const activeCategory =
+      content.categories.find(({ id }) => id === safeCategoryId) ?? content.categories[0];
     const screenReaderDescription =
       currentLanguage === 'es'
-        ? 'Carta digital de restaurante con navegación por secciones, ítems y cambio de idioma.'
-        : 'Restaurant digital menu with section navigation, menu items, and language switching.';
+        ? `Carta digital del restaurante ${content.restaurantName} con navegación por categorías, platos y reservas.`
+        : `${content.restaurantName} digital menu with category navigation, dishes, and reservations.`;
 
     return {
       content,
       currentLanguage,
       availableLanguages: HOME_LANGUAGE_OPTIONS,
       currentCategoryId: safeCategoryId,
+      activeCategory,
       screenReaderDescription,
       onLanguageChange,
       onCategoryChange,

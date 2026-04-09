@@ -1,10 +1,44 @@
 import { memo } from 'react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 
-import { HomeViewModel } from '../types/home.types';
+import { HomeViewModel, MenuDishTone } from '../types/home.types';
 
 export interface HomeViewProps {
   viewModel: HomeViewModel;
+}
+
+/**
+ * Resuelve la paleta decorativa de cada tarjeta a partir del tono semántico del plato.
+ * @param tone Tono configurado desde la capa de datos.
+ * @returns Clases Tailwind para ilustrar la cabecera visual de la tarjeta.
+ */
+function getDishToneClassNames(tone: MenuDishTone): string {
+  switch (tone) {
+    case 'garden':
+      return 'bg-gradient-to-br from-emerald-950 via-lime-900/50 to-brand-surface';
+    case 'sunset':
+      return 'bg-gradient-to-br from-amber-800 via-orange-900/70 to-brand-surface';
+    case 'ocean':
+      return 'bg-gradient-to-br from-sky-950 via-cyan-900/60 to-brand-surface';
+    case 'berry':
+      return 'bg-gradient-to-br from-fuchsia-950 via-rose-900/70 to-brand-surface';
+    case 'cocoa':
+      return 'bg-gradient-to-br from-stone-950 via-amber-950/80 to-brand-surface';
+    case 'earth':
+    default:
+      return 'bg-gradient-to-br from-brand-panelSoft via-amber-900/40 to-brand-surface';
+  }
+}
+
+/**
+ * Obtiene la etiqueta accesible de la navegación por categorías.
+ * @param currentLanguage Idioma activo de la experiencia.
+ * @returns Texto para lectores de pantalla.
+ */
+function getNavigationLabel(currentLanguage: 'es' | 'en'): string {
+  return currentLanguage === 'es'
+    ? 'Navegación por categorías del menú'
+    : 'Menu category navigation';
 }
 
 /**
@@ -14,131 +48,255 @@ export interface HomeViewProps {
  */
 function HomeViewComponent({ viewModel }: HomeViewProps) {
   const {
-    content: { title, subtitle, categories },
+    content,
     currentLanguage,
     availableLanguages,
     currentCategoryId,
+    activeCategory,
     screenReaderDescription,
     onLanguageChange,
     onCategoryChange,
   } = viewModel;
 
-  const navigationLabel =
-    currentLanguage === 'es'
-      ? 'Navegación por secciones del menú'
-      : 'Menu section navigation';
+  const navigationLabel = getNavigationLabel(currentLanguage);
 
   return (
-    <section className="relative overflow-hidden bg-amber-50 text-stone-900">
+    <section className="relative overflow-hidden bg-brand-ink text-brand-mist">
       <VisuallyHidden.Root>{screenReaderDescription}</VisuallyHidden.Root>
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(217,119,6,0.18),transparent_35%),radial-gradient(circle_at_80%_80%,rgba(120,53,15,0.16),transparent_40%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-amber-100/70 via-amber-50 to-orange-100/60" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-1/2 top-[-16rem] h-[28rem] w-[72rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
+        <div className="absolute left-1/2 top-[9rem] h-[46rem] w-[62rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
+        <div className="absolute left-1/2 top-[38rem] h-[40rem] w-[54rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,161,30,0.14),transparent_0,transparent_52%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.88))]" />
+      </div>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-7 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs font-semibold uppercase tracking-[0.26em] text-amber-900">
-            {currentLanguage === 'es' ? 'Restaurante' : 'Restaurant'}
-          </p>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <header className="flex min-h-screen flex-col justify-between py-6 sm:py-8">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-brand-gold">
+              <span className="h-px w-12 bg-brand-gold/70" />
+              <p className="text-xs font-semibold uppercase tracking-[0.38em] text-brand-gold">
+                {content.hero.eyebrow}
+              </p>
+            </div>
 
-          <div
-            className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/80 p-1"
-            role="group"
-            aria-label="Selector de idioma / Language selector"
-          >
-            {availableLanguages.map(({ code, label }) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => onLanguageChange(code)}
-                aria-pressed={currentLanguage === code}
-                className={[
-                  'rounded-full px-3 py-1.5 text-sm transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700',
-                  currentLanguage === code
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'text-stone-700 hover:bg-amber-50',
-                ].join(' ')}
+            <div
+              className="inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-black/30 p-1 text-brand-sand backdrop-blur"
+              role="group"
+              aria-label="Selector de idioma / Language selector"
+            >
+              {availableLanguages.map(({ code, label, ariaLabel }) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onLanguageChange(code)}
+                  aria-label={ariaLabel}
+                  aria-pressed={currentLanguage === code}
+                  className={[
+                    'rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
+                    currentLanguage === code
+                      ? 'bg-brand-gold text-brand-ink'
+                      : 'text-brand-sand hover:text-brand-goldSoft',
+                  ].join(' ')}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <div className="flex items-center gap-4 text-brand-gold/80 motion-safe:animate-hero-reveal">
+              <span className="h-px w-20 bg-brand-gold/50" />
+              <span className="text-sm font-semibold uppercase tracking-[0.48em]">
+                {content.hero.year}
+              </span>
+              <span className="h-px w-20 bg-brand-gold/50" />
+            </div>
+
+            <p className="mt-10 text-sm uppercase tracking-[0.44em] text-brand-sand motion-safe:animate-hero-reveal">
+              {content.restaurantName}
+            </p>
+            <h1 className="mt-6 text-balance font-display text-5xl font-semibold text-brand-mist motion-safe:animate-hero-reveal-delayed sm:text-6xl lg:text-7xl">
+              {content.hero.titleLead}{' '}
+              <em className="font-display font-normal italic text-brand-goldSoft">
+                {content.hero.titleAccent}
+              </em>
+            </h1>
+            <p className="mt-4 max-w-3xl text-balance text-lg italic text-brand-sand motion-safe:animate-hero-reveal-delayed sm:text-xl">
+              {content.hero.description}
+            </p>
+
+            <div className="mt-10 flex flex-wrap justify-center gap-4 text-sm uppercase tracking-[0.32em] text-brand-sand">
+              {content.categories.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href="#menu"
+                  onClick={() => onCategoryChange(id)}
+                  className="transition-colors duration-300 hover:text-brand-gold"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
+              <a
+                href="#menu"
+                className="rounded-full border border-brand-gold/40 px-6 py-3 text-sm font-semibold uppercase tracking-[0.32em] text-brand-gold transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-ink"
               >
-                {label}
-              </button>
-            ))}
+                {content.hero.menuCtaLabel}
+              </a>
+              <a
+                href="#reservas"
+                className="rounded-full border border-brand-line px-6 py-3 text-sm font-semibold uppercase tracking-[0.32em] text-brand-sand transition-all duration-300 hover:border-brand-gold/50 hover:text-brand-goldSoft"
+              >
+                {content.hero.bookingCtaLabel}
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-2 pb-6 text-brand-gold/80">
+            <span className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-sand">
+              {content.hero.menuCtaLabel}
+            </span>
+            <span aria-hidden="true" className="text-3xl leading-none motion-safe:animate-float-slow">
+              ↓
+            </span>
           </div>
         </header>
 
-        <div className="rounded-3xl border border-amber-200 bg-white/85 p-5 shadow-xl shadow-amber-900/10">
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-2 text-base font-medium uppercase tracking-[0.16em] text-amber-900">
-            {subtitle}
-          </p>
-          <p className="mt-4 text-sm text-stone-600">
-            {currentLanguage === 'es'
-              ? 'Explora secciones y elige tus platos.'
-              : 'Browse sections and choose your dishes.'}
-          </p>
-        </div>
+        <section className="pb-12 text-center motion-safe:animate-hero-reveal" aria-labelledby="proposal-title">
+          <div className="mx-auto max-w-4xl">
+            <div className="flex items-center gap-4 text-brand-gold/70">
+              <span className="h-px flex-1 bg-brand-gold/20" />
+              <span className="text-2xl">✦</span>
+              <span className="h-px flex-1 bg-brand-gold/20" />
+            </div>
+            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.44em] text-brand-gold">
+              {content.intro.eyebrow}
+            </p>
+            <h2 id="proposal-title" className="mt-4 text-4xl font-semibold sm:text-5xl">
+              {content.intro.titleLead}{' '}
+              <span className="italic text-brand-mist/95">{content.intro.titleAccent}</span>
+            </h2>
+            <p className="mt-4 text-balance text-lg italic leading-8 text-brand-sand sm:text-xl">
+              {content.intro.description}
+            </p>
+          </div>
+        </section>
 
-        <nav
-          id="menu"
-          aria-label={navigationLabel}
-          className="sticky top-3 z-10 flex flex-wrap gap-2 rounded-2xl border border-amber-200 bg-amber-50/95 p-2 backdrop-blur"
-        >
-          {categories.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onCategoryChange(id)}
-              aria-pressed={currentCategoryId === id}
-              className={[
-                'rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700',
-                currentCategoryId === id
-                  ? 'bg-amber-800 text-white'
-                  : 'bg-white/90 text-stone-700 hover:bg-amber-100',
-              ].join(' ')}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="space-y-5 pb-6">
-          {categories.map((category) => (
-            <section
-              key={category.id}
-              className="scroll-mt-24 space-y-3"
-              aria-labelledby={`category-title-${category.id}`}
-            >
-              <div className="flex flex-col gap-1 rounded-2xl border border-amber-200 bg-white/80 p-4">
-                <h2
-                  id={`category-title-${category.id}`}
-                  className="font-serif text-2xl font-semibold text-stone-950"
+        <section id="menu" className="pb-14" aria-labelledby="menu-title">
+          <div className="rounded-[2rem] border border-brand-gold/20 bg-brand-surface/80 p-3 shadow-glow backdrop-blur">
+            <nav aria-label={navigationLabel} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+              {content.categories.map(({ id, label, icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onCategoryChange(id)}
+                  aria-pressed={currentCategoryId === id}
+                  className={[
+                    'rounded-full border px-4 py-3 text-base font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
+                    currentCategoryId === id
+                      ? 'border-brand-gold bg-brand-gold text-brand-ink'
+                      : 'border-brand-line bg-transparent text-brand-sand hover:border-brand-gold/40 hover:text-brand-goldSoft',
+                  ].join(' ')}
                 >
-                  {category.label}
+                  <span className="mr-2" aria-hidden="true">
+                    {icon}
+                  </span>
+                  {label}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-6 rounded-[2rem] border border-brand-gold/15 bg-brand-panel/85 p-4 shadow-glow sm:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-gold">
+                  {activeCategory.icon} Selección actual
+                </p>
+                <h2 id="menu-title" className="mt-2 text-3xl font-semibold text-brand-mist sm:text-4xl">
+                  {activeCategory.label}
                 </h2>
               </div>
+              <p className="max-w-2xl text-sm leading-7 text-brand-sand sm:text-right">
+                {activeCategory.description}
+              </p>
+            </div>
 
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {category.items.map((dish) => (
-                  <article
-                    key={dish.id}
-                    className="group rounded-3xl border border-amber-200 bg-white/90 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-2">
-                        <h3 className="text-lg font-semibold text-stone-950">{dish.name}</h3>
-                        <p className="text-sm leading-6 text-stone-700">{dish.description}</p>
-                      </div>
-                      <span className="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 text-sm font-semibold text-amber-900">
+            <div className="mt-6 grid gap-5 lg:grid-cols-2">
+              {activeCategory.items.map((dish) => (
+                <article
+                  key={dish.id}
+                  className="group overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30 transition-all duration-500 hover:-translate-y-1 hover:border-brand-gold/35"
+                >
+                  <div className={`relative h-52 overflow-hidden ${getDishToneClassNames(dish.tone)}`}>
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.55))]" />
+                    <span className="absolute right-4 top-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-ink">
+                      {dish.badge}
+                    </span>
+                    <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/20 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-stone-50">
+                      {dish.visualHint}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 p-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="text-2xl font-semibold text-brand-mist">{dish.name}</h3>
+                      <span className="whitespace-nowrap rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-sm font-semibold text-brand-gold">
                         {dish.price}
                       </span>
                     </div>
-                  </article>
-                ))}
+                    <p className="text-base leading-7 text-brand-sand">{dish.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-6 pb-16 md:grid-cols-2" aria-label="Valores del restaurante">
+          {content.values.map((value) => (
+            <article
+              key={value.id}
+              className="rounded-[2rem] border border-brand-gold/15 bg-brand-panel/70 px-6 py-8 text-center shadow-glow"
+            >
+              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-brand-gold/20 bg-brand-surface text-3xl text-brand-gold">
+                {value.icon}
               </div>
-            </section>
+              <h3 className="mt-6 text-3xl font-semibold text-brand-mist">{value.title}</h3>
+              <p className="mt-4 text-lg leading-8 text-brand-sand">{value.description}</p>
+            </article>
           ))}
-        </div>
+        </section>
+
+        <footer id="reservas" className="border-t border-brand-line/80 pb-10 pt-10 text-center">
+          <h2 className="text-4xl font-semibold text-brand-gold sm:text-5xl">
+            {content.footer.titleLead}{' '}
+            <em className="font-normal italic">{content.footer.titleAccent}</em>
+          </h2>
+          <p className="mt-2 text-base tracking-[0.18em] text-brand-sand">{content.footer.note}</p>
+
+          <p className="mt-6 text-xl text-brand-mist sm:text-2xl">
+            <span className="text-brand-sand">{content.footer.reservationsLabel}:</span>{' '}
+            <a
+              href={`tel:${content.footer.reservationsPhone.replace(/\s+/g, '')}`}
+              className="text-brand-gold transition-colors duration-300 hover:text-brand-goldSoft"
+            >
+              {content.footer.reservationsPhone}
+            </a>
+          </p>
+          <p className="mt-3 text-base text-brand-sand">{content.footer.openingHours}</p>
+
+          <div className="mt-8 flex items-center gap-4 text-brand-line/80">
+            <span className="h-px flex-1 bg-brand-line/80" />
+            <p className="text-sm text-brand-sand">{content.footer.rights}</p>
+            <span className="h-px flex-1 bg-brand-line/80" />
+          </div>
+        </footer>
       </div>
     </section>
   );
