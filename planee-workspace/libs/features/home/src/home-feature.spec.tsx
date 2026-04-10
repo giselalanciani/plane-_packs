@@ -17,7 +17,7 @@ describe('HomeFeature', () => {
     ).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Entradas' })).toBeTruthy();
-    expect(screen.getByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
+    expect(screen.getByText('Pixos de tortilla con crema ácida')).toBeTruthy();
   });
 
   /**

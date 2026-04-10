@@ -25,7 +25,7 @@ describe('App', () => {
     expect(
       await screen.findByRole('heading', { name: 'Carta de Estación', level: 1 })
     ).toBeTruthy();
-    expect(await screen.findByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
+    expect(await screen.findByText('Pixos de tortilla con crema ácida')).toBeTruthy();
   });
 
   /**

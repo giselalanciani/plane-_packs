@@ -2,6 +2,8 @@ import { memo } from 'react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 
 import { HomeViewModel, MenuDishTone } from '../types/home.types';
+import { DISH_IMAGES } from './dish-images';
+import { HERO_BACKGROUND_IMAGE } from './hero-background';
 
 export interface HomeViewProps {
   viewModel: HomeViewModel;
@@ -72,8 +74,19 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="flex min-h-screen flex-col justify-between py-6 sm:py-8">
-          <div className="flex items-center justify-between gap-4">
+        <header className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden rounded-[2rem] border border-brand-gold/15 py-6 shadow-glow sm:py-8">
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <img
+              src={HERO_BACKGROUND_IMAGE}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-[center_24%] opacity-80 blur-[3px]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,16,19,0.28),rgba(11,16,19,0.7)_42%,rgba(11,16,19,0.94))]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,161,30,0.18),transparent_0,transparent_52%)]" />
+          </div>
+
+          <div className="flex items-center justify-between gap-4 px-4 sm:px-6">
             <div className="flex items-center gap-4 text-brand-gold">
               <span className="h-px w-12 bg-brand-gold/70" />
               <p className="text-xs font-semibold uppercase tracking-[0.38em] text-brand-gold">
@@ -106,7 +119,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col items-center justify-center text-center">
+          <div className="flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
             <div className="flex items-center gap-4 text-brand-gold/80 motion-safe:animate-hero-reveal">
               <span className="h-px w-20 bg-brand-gold/50" />
               <span className="text-sm font-semibold uppercase tracking-[0.48em]">
@@ -157,7 +170,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-2 pb-6 text-brand-gold/80">
+          <div className="flex flex-col items-center gap-2 px-4 pb-6 text-brand-gold/80 sm:px-6">
             <span className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-sand">
               {content.hero.menuCtaLabel}
             </span>
@@ -234,6 +247,13 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
                   className="group overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30 transition-all duration-500 hover:-translate-y-1 hover:border-brand-gold/35"
                 >
                   <div className={`relative h-52 overflow-hidden ${getDishToneClassNames(dish.tone)}`}>
+                    {DISH_IMAGES[dish.id] && (
+                      <img
+                        src={DISH_IMAGES[dish.id]}
+                        alt={dish.name}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.55))]" />
                     <span className="absolute right-4 top-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-ink">
                       {dish.badge}

@@ -10,7 +10,8 @@ describe('getHomeContent', () => {
     expect(result.restaurantName).toBe('El Probador');
     expect(result.hero.titleAccent).toBe('Estación');
     expect(result.categories.length).toBeGreaterThan(0);
-    expect(result.categories[0].items[0]?.name).toContain('Gazpacho');
+    expect(result.categories[0].items[0]?.name).toContain('Pixos');
+    expect(result.categories[3]?.items.some((item) => item.badge === 'Malbec')).toBe(true);
   });
 
   /**
@@ -21,6 +22,6 @@ describe('getHomeContent', () => {
 
     expect(result.hero.titleLead).toBe('Seasonal');
     expect(result.footer.reservationsLabel).toBe('Reservations');
-    expect(result.categories[1]?.items[0]?.name).toContain('Steamed Hake');
+    expect(result.categories[1]?.items[0]?.name).toContain('Veal milanese');
   });
 });
