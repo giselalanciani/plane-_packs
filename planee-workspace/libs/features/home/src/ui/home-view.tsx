@@ -1,9 +1,12 @@
 import { memo } from 'react';
+import { motion } from 'motion/react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 
-import { HomeViewModel, MenuDishTone } from '../types/home.types';
+import { HomeViewModel, MenuDish, MenuDishTone } from '../types/home.types';
 import { DISH_IMAGES } from './dish-images';
 import { HERO_BACKGROUND_IMAGE } from './hero-background';
+import { fadeUp, fadeIn, staggerContainer } from './animation-variants';
+import { AnimatedSection } from './animated-section';
 
 export interface HomeViewProps {
   viewModel: HomeViewModel;
@@ -43,6 +46,104 @@ function getNavigationLabel(currentLanguage: 'es' | 'en'): string {
     : 'Menu category navigation';
 }
 
+// ─── MenuCard ────────────────────────────────────────────────────────────────
+
+/**
+ * Variantes completas de la card: incluye entrada (hidden/visible) e interacción (hover).
+ * Se combinan en el mismo objeto para permitir la propagación de variantes de Motion.
+ */
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, boxShadow: '0 4px 20px rgba(0,0,0,0.4)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
+    transition: { duration: 0.5, ease: 'easeOut' },
+  },
+  hover: {
+    boxShadow: '0 20px 60px rgba(212,175,55,0.18)',
+    transition: { duration: 0.3 },
+  },
+};
+
+/**
+ * Variante de la imagen: se activa por propagación cuando el card padre entra en "hover".
+ */
+const cardImageVariants = {
+  hover: { scale: 1.07, transition: { duration: 0.5, ease: 'easeOut' } },
+};
+
+/**
+ * Variante del borde dorado: se activa por propagación cuando el card padre entra en "hover".
+ */
+const cardBorderVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 0 },
+  hover: { opacity: 0.4, transition: { duration: 0.3 } },
+};
+
+interface MenuCardProps {
+  dish: MenuDish;
+}
+
+/**
+ * Tarjeta de plato con animaciones de entrada (fadeUp) e interacciones hover:
+ * sombra dorada, zoom de imagen y borde animado.
+ * @param props Plato a renderizar.
+ * @returns Tarjeta animada del plato.
+ */
+function MenuCard({ dish }: MenuCardProps) {
+  return (
+    <motion.article
+      variants={cardVariants}
+      whileHover="hover"
+      className="overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30"
+    >
+      <div className={`relative h-52 overflow-hidden ${getDishToneClassNames(dish.tone)}`}>
+        {DISH_IMAGES[dish.id] && (
+          <motion.img
+            src={DISH_IMAGES[dish.id]}
+            alt={dish.name}
+            className="absolute inset-0 h-full w-full object-cover"
+            variants={cardImageVariants}
+          />
+        )}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.55))]" />
+
+        {/* Borde dorado animado — se activa por propagación desde el article padre */}
+        <motion.div
+          className="pointer-events-none absolute inset-0 rounded-[1.75rem] border-2 border-brand-gold"
+          variants={cardBorderVariants}
+        />
+
+        {/* Badge — anima al montar */}
+        <motion.span
+          className="absolute right-4 top-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-ink"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3, delay: 0.2, ease: 'easeOut' }}
+        >
+          {dish.badge}
+        </motion.span>
+
+        <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/20 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-stone-50">
+          {dish.visualHint}
+        </span>
+      </div>
+
+      <div className="space-y-3 p-5">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-2xl font-semibold text-brand-mist">{dish.name}</h3>
+          <span className="whitespace-nowrap rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-sm font-semibold text-brand-gold">
+            {dish.price}
+          </span>
+        </div>
+        <p className="text-base leading-7 text-brand-sand">{dish.description}</p>
+      </div>
+    </motion.article>
+  );
+}
+
 /**
  * Renderiza la vista presentacional del menú digital sin lógica de negocio.
  * @param props Propiedades necesarias para mostrar el contenido.
@@ -66,14 +167,24 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
     <section className="relative overflow-hidden bg-brand-ink text-brand-mist">
       <VisuallyHidden.Root>{screenReaderDescription}</VisuallyHidden.Root>
 
+      {/* Anillos decorativos con rotación infinita */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-[-16rem] h-[28rem] w-[72rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
-        <div className="absolute left-1/2 top-[9rem] h-[46rem] w-[62rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
+        <motion.div
+          className="absolute left-1/2 top-[-16rem] h-[28rem] w-[72rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.div
+          className="absolute left-1/2 top-[9rem] h-[46rem] w-[62rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10"
+          animate={{ rotate: -360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+        />
         <div className="absolute left-1/2 top-[38rem] h-[40rem] w-[54rem] -translate-x-1/2 rounded-[50%] border border-brand-gold/10" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,161,30,0.14),transparent_0,transparent_52%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.88))]" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* ── HERO ────────────────────────────────────────────── */}
         <header className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden rounded-[2rem] border border-brand-gold/15 py-6 shadow-glow sm:py-8">
           <div className="pointer-events-none absolute inset-0 -z-10">
             <img
@@ -86,62 +197,107 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,161,30,0.18),transparent_0,transparent_52%)]" />
           </div>
 
+          {/* NAV */}
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6">
-            <div className="flex items-center gap-4 text-brand-gold">
+            {/* Logo / eyebrow izquierda */}
+            <motion.div
+              className="flex items-center gap-4 text-brand-gold"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+            >
               <span className="h-px w-12 bg-brand-gold/70" />
               <p className="text-xs font-semibold uppercase tracking-[0.38em] text-brand-gold">
                 {content.hero.eyebrow}
               </p>
-            </div>
+            </motion.div>
 
-            <div
+            {/* Toggle de idioma */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
               className="inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-black/30 p-1 text-brand-sand backdrop-blur"
               role="group"
               aria-label="Selector de idioma / Language selector"
             >
               {availableLanguages.map(({ code, label, ariaLabel }) => (
-                <button
+                <motion.button
                   key={code}
                   type="button"
                   onClick={() => onLanguageChange(code)}
                   aria-label={ariaLabel}
                   aria-pressed={currentLanguage === code}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
                   className={[
-                    'rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
+                    'rounded-full px-3 py-1.5 text-sm font-semibold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
                     currentLanguage === code
                       ? 'bg-brand-gold text-brand-ink'
                       : 'text-brand-sand hover:text-brand-goldSoft',
                   ].join(' ')}
                 >
                   {label}
-                </button>
+                </motion.button>
               ))}
-            </div>
+            </motion.div>
           </div>
 
+          {/* Contenido central del HERO */}
           <div className="flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
-            <div className="flex items-center gap-4 text-brand-gold/80 motion-safe:animate-hero-reveal">
+            {/* Línea decorativa con año */}
+            <motion.div
+              className="flex items-center gap-4 text-brand-gold/80"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
+            >
               <span className="h-px w-20 bg-brand-gold/50" />
               <span className="text-sm font-semibold uppercase tracking-[0.48em]">
                 {content.hero.year}
               </span>
               <span className="h-px w-20 bg-brand-gold/50" />
-            </div>
+            </motion.div>
 
-            <p className="mt-10 text-sm uppercase tracking-[0.44em] text-brand-sand motion-safe:animate-hero-reveal">
+            <motion.p
+              className="mt-10 text-sm uppercase tracking-[0.44em] text-brand-sand"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
+            >
               {content.restaurantName}
-            </p>
-            <h1 className="mt-6 text-balance font-display text-5xl font-semibold text-brand-mist motion-safe:animate-hero-reveal-delayed sm:text-6xl lg:text-7xl">
+            </motion.p>
+
+            {/* Título principal */}
+            <motion.h1
+              className="mt-6 text-balance font-display text-5xl font-semibold text-brand-mist sm:text-6xl lg:text-7xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
+            >
               {content.hero.titleLead}{' '}
               <em className="font-display font-normal italic text-brand-goldSoft">
                 {content.hero.titleAccent}
               </em>
-            </h1>
-            <p className="mt-4 max-w-3xl text-balance text-lg italic text-brand-sand motion-safe:animate-hero-reveal-delayed sm:text-xl">
-              {content.hero.description}
-            </p>
+            </motion.h1>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4 text-sm uppercase tracking-[0.32em] text-brand-sand">
+            {/* Subtítulo italic */}
+            <motion.p
+              className="mt-4 max-w-3xl text-balance text-lg italic text-brand-sand sm:text-xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.55, ease: 'easeOut' }}
+            >
+              {content.hero.description}
+            </motion.p>
+
+            {/* Botones de categoría */}
+            <motion.div
+              className="mt-10 flex flex-wrap justify-center gap-4 text-sm uppercase tracking-[0.32em] text-brand-sand"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.75, ease: 'easeOut' }}
+            >
               {content.categories.map(({ id, label }) => (
                 <a
                   key={id}
@@ -152,7 +308,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
                   {label}
                 </a>
               ))}
-            </div>
+            </motion.div>
 
             <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
               <a
@@ -170,129 +326,160 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
             </div>
           </div>
 
+          {/* Flecha "Ver carta" con bounce infinito */}
           <div className="flex flex-col items-center gap-2 px-4 pb-6 text-brand-gold/80 sm:px-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-sand">
+            <motion.span
+              className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-sand"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2, duration: 0.5 }}
+            >
               {content.hero.menuCtaLabel}
-            </span>
-            <span aria-hidden="true" className="text-3xl leading-none motion-safe:animate-float-slow">
+            </motion.span>
+            <motion.span
+              aria-hidden="true"
+              className="text-3xl leading-none"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, y: [0, 8, 0] }}
+              transition={{
+                opacity: { delay: 1.2, duration: 0.5 },
+                y: { delay: 1.2, duration: 1.6, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
               ↓
-            </span>
+            </motion.span>
           </div>
         </header>
 
-        <section className="pb-12 text-center motion-safe:animate-hero-reveal" aria-labelledby="proposal-title">
+        {/* ── INTRO / PROPUESTA ────────────────────────────────── */}
+        <AnimatedSection className="pb-12 text-center" aria-labelledby="proposal-title">
           <div className="mx-auto max-w-4xl">
             <div className="flex items-center gap-4 text-brand-gold/70">
               <span className="h-px flex-1 bg-brand-gold/20" />
               <span className="text-2xl">✦</span>
               <span className="h-px flex-1 bg-brand-gold/20" />
             </div>
-            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.44em] text-brand-gold">
+            <motion.p
+              className="mt-8 text-sm font-semibold uppercase tracking-[0.44em] text-brand-gold"
+              variants={fadeUp}
+            >
               {content.intro.eyebrow}
-            </p>
-            <h2 id="proposal-title" className="mt-4 text-4xl font-semibold sm:text-5xl">
+            </motion.p>
+            <motion.h2
+              id="proposal-title"
+              className="mt-4 text-4xl font-semibold sm:text-5xl"
+              variants={fadeUp}
+            >
               {content.intro.titleLead}{' '}
               <span className="italic text-brand-mist/95">{content.intro.titleAccent}</span>
-            </h2>
-            <p className="mt-4 text-balance text-lg italic leading-8 text-brand-sand sm:text-xl">
+            </motion.h2>
+            <motion.p
+              className="mt-4 text-balance text-lg italic leading-8 text-brand-sand sm:text-xl"
+              variants={fadeUp}
+            >
               {content.intro.description}
-            </p>
+            </motion.p>
           </div>
-        </section>
+        </AnimatedSection>
 
+        {/* ── SECCIÓN MENÚ ─────────────────────────────────────── */}
         <section id="menu" className="pb-14" aria-labelledby="menu-title">
-          <div className="rounded-[2rem] border border-brand-gold/20 bg-brand-surface/80 p-3 shadow-glow backdrop-blur">
-            <nav aria-label={navigationLabel} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-              {content.categories.map(({ id, label, icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => onCategoryChange(id)}
-                  aria-pressed={currentCategoryId === id}
-                  className={[
-                    'rounded-full border px-4 py-3 text-base font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
-                    currentCategoryId === id
-                      ? 'border-brand-gold bg-brand-gold text-brand-ink'
-                      : 'border-brand-line bg-transparent text-brand-sand hover:border-brand-gold/40 hover:text-brand-goldSoft',
-                  ].join(' ')}
-                >
-                  <span className="mr-2" aria-hidden="true">
-                    {icon}
-                  </span>
-                  {label}
-                </button>
-              ))}
-            </nav>
-          </div>
+          {/* Tabs de categoría */}
+          <AnimatedSection>
+            <div className="rounded-[2rem] border border-brand-gold/20 bg-brand-surface/80 p-3 shadow-glow backdrop-blur">
+              <nav aria-label={navigationLabel} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                {content.categories.map(({ id, label, icon }) => (
+                  <motion.button
+                    key={id}
+                    type="button"
+                    onClick={() => onCategoryChange(id)}
+                    aria-pressed={currentCategoryId === id}
+                    variants={fadeIn}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.97 }}
+                    className={[
+                      'rounded-full border px-4 py-3 text-base font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold',
+                      currentCategoryId === id
+                        ? 'border-brand-gold bg-brand-gold text-brand-ink'
+                        : 'border-brand-line bg-transparent text-brand-sand hover:border-brand-gold/40 hover:text-brand-goldSoft',
+                    ].join(' ')}
+                  >
+                    <span className="mr-2" aria-hidden="true">
+                      {icon}
+                    </span>
+                    {label}
+                  </motion.button>
+                ))}
+              </nav>
+            </div>
+          </AnimatedSection>
 
-          <div className="mt-6 rounded-[2rem] border border-brand-gold/15 bg-brand-panel/85 p-4 shadow-glow sm:p-6">
+          {/* Encabezado de categoría activa */}
+          <AnimatedSection className="mt-6 rounded-[2rem] border border-brand-gold/15 bg-brand-panel/85 p-4 shadow-glow sm:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-gold">
-                  {activeCategory.icon} Selección actual
-                </p>
-                <h2 id="menu-title" className="mt-2 text-3xl font-semibold text-brand-mist sm:text-4xl">
-                  {activeCategory.label}
-                </h2>
-              </div>
-              <p className="max-w-2xl text-sm leading-7 text-brand-sand sm:text-right">
-                {activeCategory.description}
-              </p>
-            </div>
-
-            <div className="mt-6 grid gap-5 lg:grid-cols-2">
-              {activeCategory.items.map((dish) => (
-                <article
-                  key={dish.id}
-                  className="group overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30 transition-all duration-500 hover:-translate-y-1 hover:border-brand-gold/35"
+                <motion.p
+                  className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-gold"
+                  variants={fadeUp}
                 >
-                  <div className={`relative h-52 overflow-hidden ${getDishToneClassNames(dish.tone)}`}>
-                    {DISH_IMAGES[dish.id] && (
-                      <img
-                        src={DISH_IMAGES[dish.id]}
-                        alt={dish.name}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.55))]" />
-                    <span className="absolute right-4 top-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-ink">
-                      {dish.badge}
-                    </span>
-                    <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/20 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-stone-50">
-                      {dish.visualHint}
-                    </span>
-                  </div>
-
-                  <div className="space-y-3 p-5">
-                    <div className="flex items-start justify-between gap-4">
-                      <h3 className="text-2xl font-semibold text-brand-mist">{dish.name}</h3>
-                      <span className="whitespace-nowrap rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-sm font-semibold text-brand-gold">
-                        {dish.price}
-                      </span>
-                    </div>
-                    <p className="text-base leading-7 text-brand-sand">{dish.description}</p>
-                  </div>
-                </article>
-              ))}
+                  {activeCategory.icon} Selección actual
+                </motion.p>
+                <motion.h2
+                  id="menu-title"
+                  className="mt-2 text-3xl font-semibold text-brand-mist sm:text-4xl"
+                  variants={fadeUp}
+                >
+                  {activeCategory.label}
+                </motion.h2>
+              </div>
+              <motion.p
+                className="max-w-2xl text-sm leading-7 text-brand-sand sm:text-right"
+                variants={fadeUp}
+              >
+                {activeCategory.description}
+              </motion.p>
             </div>
-          </div>
+
+            {/* Grid de cards — re-anima al cambiar categoría o idioma */}
+            <motion.div
+              key={`${currentCategoryId}-${currentLanguage}`}
+              className="mt-6 grid gap-5 lg:grid-cols-2"
+              variants={staggerContainer}
+              initial="hidden"
+              animate="visible"
+            >
+              {activeCategory.items.map((dish) => (
+                <MenuCard
+                  key={dish.id}
+                  dish={dish}
+                />
+              ))}
+            </motion.div>
+          </AnimatedSection>
         </section>
 
-        <section className="grid gap-6 pb-16 md:grid-cols-2" aria-label="Valores del restaurante">
-          {content.values.map((value) => (
-            <article
+        {/* ── TIRA DE VALORES ──────────────────────────────────── */}
+        <AnimatedSection
+          className="grid gap-6 pb-16 md:grid-cols-2"
+          aria-label="Valores del restaurante"
+        >
+          {content.values.map((value, i) => (
+            <motion.article
               key={value.id}
               className="rounded-[2rem] border border-brand-gold/15 bg-brand-panel/70 px-6 py-8 text-center shadow-glow"
+              variants={fadeUp}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
             >
               <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-brand-gold/20 bg-brand-surface text-3xl text-brand-gold">
                 {value.icon}
               </div>
               <h3 className="mt-6 text-3xl font-semibold text-brand-mist">{value.title}</h3>
               <p className="mt-4 text-lg leading-8 text-brand-sand">{value.description}</p>
-            </article>
+            </motion.article>
           ))}
-        </section>
+        </AnimatedSection>
 
+        {/* ── FOOTER ───────────────────────────────────────────── */}
         <footer id="reservas" className="border-t border-brand-line/80 pb-10 pt-10 text-center">
           <h2 className="text-4xl font-semibold text-brand-gold sm:text-5xl">
             {content.footer.titleLead}{' '}

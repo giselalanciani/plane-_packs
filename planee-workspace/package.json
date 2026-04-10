@@ -11,9 +11,9 @@
     "@nx/devkit": "22.6.1",
     "@nx/eslint": "22.6.1",
     "@nx/eslint-plugin": "22.6.1",
+    "@nx/jest": "22.6.1",
     "@nx/js": "22.6.1",
     "@nx/react": "^22.6.1",
-    "@nx/jest": "22.6.1",
     "@nx/rsbuild": "22.6.1",
     "@rsbuild/core": "1.1.10",
     "@rsbuild/plugin-react": "1.1.0",
@@ -53,6 +53,7 @@
   ],
   "dependencies": {
     "@radix-ui/react-visually-hidden": "^1.2.4",
+    "motion": "^12.38.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.13.2"
