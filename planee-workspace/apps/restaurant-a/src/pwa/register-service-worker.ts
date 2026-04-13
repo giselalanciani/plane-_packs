@@ -33,8 +33,38 @@ export async function registerServiceWorker(): Promise<void> {
 
   const register = async () => {
     try {
-      await navigator.serviceWorker.register('/service-worker.js', {
+      const registration = await navigator.serviceWorker.register('/service-worker.js', {
         scope: '/',
+      });
+
+      // Recarga una sola vez cuando un nuevo SW toma control para evitar servir JS viejo.
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        const reloadKey = 'el-probador-sw-reloaded';
+
+        if (sessionStorage.getItem(reloadKey) === '1') {
+          return;
+        }
+
+        sessionStorage.setItem(reloadKey, '1');
+        window.location.reload();
+      });
+
+      if (registration.waiting) {
+        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+
+        if (!newWorker) {
+          return;
+        }
+
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            newWorker.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
       });
     } catch (error) {
       console.error('PWA service worker registration failed:', error);

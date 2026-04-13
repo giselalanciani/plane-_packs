@@ -1,6 +1,8 @@
-const CACHE_NAME = 'el-probador-pwa-v2';
+const CACHE_NAME = 'el-probador-pwa-v3';
 const OFFLINE_URL = '/offline.html';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.ico', OFFLINE_URL];
+
+const NETWORK_FIRST_DESTINATIONS = new Set(['script', 'style']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -20,6 +22,12 @@ self.addEventListener('activate', (event) => {
       )
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -49,6 +57,34 @@ self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(request.url);
 
   if (requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
+  if (NETWORK_FIRST_DESTINATIONS.has(request.destination)) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse.status === 200 && networkResponse.type !== 'opaque') {
+            const clonedResponse = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clonedResponse));
+          }
+
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cachedResponse = await caches.match(request);
+
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+
+          return new Response('', {
+            status: 504,
+            statusText: 'Offline',
+          });
+        })
+    );
+
     return;
   }
 

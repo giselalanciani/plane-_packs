@@ -1,5 +1,7 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { motion } from 'motion/react';
+import type { Variants } from 'motion/react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 
 import { HomeViewModel, MenuDish, MenuDishTone } from '../types/home.types';
@@ -49,11 +51,12 @@ function getNavigationLabel(currentLanguage: 'es' | 'en'): string {
 // ─── MenuCard ────────────────────────────────────────────────────────────────
 
 /**
- * Variantes completas de la card: incluye entrada (hidden/visible) e interacción (hover).
- * Se combinan en el mismo objeto para permitir la propagación de variantes de Motion.
+ * Variante de la card: entrada tipo fadeUp + estado hover para la sombra.
+ * Los estados hidden/visible siguen exactamente el patrón fadeUp del spec.
+ * El boxShadow en "visible" define el valor de reposo para una transición suave al salir del hover.
  */
-const cardVariants = {
-  hidden: { opacity: 0, y: 40, boxShadow: '0 4px 20px rgba(0,0,0,0.4)' },
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
@@ -67,16 +70,20 @@ const cardVariants = {
 };
 
 /**
- * Variante de la imagen: se activa por propagación cuando el card padre entra en "hover".
+ * Variante de la imagen: zoom suave al recibir el estado "hover" propagado desde el card padre.
+ * Al salir del hover vuelve a scale 1.
  */
-const cardImageVariants = {
+const cardImageVariants: Variants = {
+  hidden: { scale: 1 },
+  visible: { scale: 1 },
   hover: { scale: 1.07, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
 /**
- * Variante del borde dorado: se activa por propagación cuando el card padre entra en "hover".
+ * Variante del borde dorado: invisible en reposo, aparece al recibir el estado "hover" propagado.
+ * Se necesitan los estados hidden/visible para que Motion lo gestione correctamente en el ciclo de vida.
  */
-const cardBorderVariants = {
+const cardBorderVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 0 },
   hover: { opacity: 0.4, transition: { duration: 0.3 } },
@@ -93,11 +100,38 @@ interface MenuCardProps {
  * @returns Tarjeta animada del plato.
  */
 function MenuCard({ dish }: MenuCardProps) {
+  const [isTouchActive, setIsTouchActive] = useState(false);
+
+  /**
+   * Activa estado hover en dispositivos táctiles desde cualquier punto del card.
+   * @param event Evento de puntero del contenedor.
+   */
+  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') {
+      setIsTouchActive(true);
+    }
+  };
+
+  /**
+   * Restablece el estado táctil para volver al estado visual base.
+   * @param event Evento de puntero del contenedor.
+   */
+  const handlePointerRelease = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') {
+      setIsTouchActive(false);
+    }
+  };
+
   return (
     <motion.article
       variants={cardVariants}
+      animate={isTouchActive ? 'hover' : undefined}
       whileHover="hover"
-      className="overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30"
+      whileTap="hover"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerRelease}
+      onPointerCancel={handlePointerRelease}
+      className="touch-manipulation overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-black/30"
     >
       <div className={`relative h-52 overflow-hidden ${getDishToneClassNames(dish.tone)}`}>
         {DISH_IMAGES[dish.id] && (
