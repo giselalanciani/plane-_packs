@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 
 import { QuinceInvitacionFeature } from './quince-invitacion-feature';
 
@@ -32,9 +32,13 @@ Object.defineProperty(HTMLMediaElement.prototype, 'play', {
 });
 
 describe('QuinceInvitacionFeature', () => {
-  it('should render invitation landing title', () => {
+  it('should render invitation landing title', async () => {
     render(<QuinceInvitacionFeature />);
 
-    expect(screen.getByRole('heading', { name: /FRAN/i })).toBeTruthy();
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(screen.getByRole('heading', { level: 1, name: /FRAN/i })).toBeTruthy();
   });
 });

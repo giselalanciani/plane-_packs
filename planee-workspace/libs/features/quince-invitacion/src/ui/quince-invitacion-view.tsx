@@ -28,8 +28,6 @@ function QuinceInvitacionViewComponent({
     isRsvpConfirmed,
     isRsvpSubmitting,
     rsvpError,
-    messageDraft,
-    isMessageSent,
   } = viewModel;
   const revealContainerRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -496,47 +494,7 @@ function QuinceInvitacionViewComponent({
               </a>
             </article>
 
-            <article className={`${modernCardClassName} p-5`}>
-              <h2 className="text-center font-display text-[28px] font-medium text-invitation-night">
-                Dejá tu mensaje <span aria-hidden="true">✨</span>
-              </h2>
-              <p className="mt-3 text-center text-base text-invitation-nightSoft">
-                Será un lindo recuerdo para este día especial
-              </p>
 
-              <form
-                className="mt-4"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  viewModel.submitMessage();
-                }}
-              >
-                <textarea
-                  value={messageDraft}
-                  onChange={(event) =>
-                    viewModel.updateMessageDraft(event.target.value)
-                  }
-                  placeholder="Escribí tu mensaje aquí..."
-                  className="h-[100px] w-full rounded-xl border border-invitation-stroke px-3 py-3 text-base outline-none focus:border-invitation-nightSoft"
-                />
-                <button
-                  type="submit"
-                  className="mt-4 inline-flex h-[52px] w-full items-center justify-center rounded-[14px] bg-invitation-night text-base font-semibold text-invitation-white transition-transform duration-200 hover:scale-105 hover:shadow-lg active:scale-95"
-                >
-                  Enviar mensaje
-                </button>
-                <p
-                  className={`mt-3 rounded-xl bg-invitation-success px-3 py-2 text-center text-sm text-invitation-night transition-all duration-500 ${
-                    isMessageSent
-                      ? 'scale-100 opacity-100'
-                      : 'pointer-events-none scale-95 opacity-0'
-                  }`}
-                  role="status"
-                >
-                  Mensaje enviado.
-                </p>
-              </form>
-            </article>
           </div>
         </div>
       </section>

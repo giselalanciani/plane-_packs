@@ -1,11 +1,42 @@
 import {
   QuinceEventInfo,
+  QuinceGuestMessage,
+  QuinceMessagePayload,
   QuinceInvitationService,
   QuinceRsvpPayload,
 } from '../types/quince-invitacion.types';
 
 const RSVP_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbzV_5j0oFb0lUwbN52K4G3wJuuzdHRKUYnP_gKRf4Sj6LsiVG0IAbKEHe9Z2W-pm0WAyA/exec';
+  'https://script.google.com/macros/s/AKfycbwjJwDRdSX1gb2vnrD6UgR22z2XFP0VqPgoX1cry5tW7QHKYub0nR5mQI7Ki_KlJNEL/exec';
+
+/**
+ * Envia un payload JSON al endpoint remoto.
+ * @param payload Datos serializables para persistir en Apps Script.
+ * @returns Respuesta cruda del endpoint.
+ */
+async function post(payload: unknown) {
+  return fetch(RSVP_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * Determina si el navegador puede leer mensajes desde el endpoint actual.
+ * @returns true cuando el endpoint comparte origin con la app o no hay window disponible.
+ */
+function canReadMessagesFromBrowser(): boolean {
+  if (typeof window === 'undefined') {
+    return true;
+  }
+
+  try {
+    return new URL(RSVP_ENDPOINT).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
 
 const EVENT_INFO: QuinceEventInfo = {
   celebrationLabel: 'MIS 15',
@@ -58,17 +89,60 @@ export const quinceInvitacionService: QuinceInvitationService = {
    * @returns Promesa resuelta cuando el registro finaliza correctamente.
    */
   async submitRsvp(payload: QuinceRsvpPayload) {
-    const response = await fetch(RSVP_ENDPOINT, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
+    await post({
+      tipo: 'rsvp',
+      ...payload,
     });
+  },
 
-    if (response.type !== 'opaque' && !response.ok) {
-      throw new Error('No se pudo registrar la confirmación.');
+  /**
+   * Envía un mensaje de dedicatoria al endpoint remoto.
+   * @param payload Datos normalizados del mensaje.
+   * @returns Promesa resuelta cuando el registro finaliza correctamente.
+   */
+  async submitMessage(payload: QuinceMessagePayload) {
+    await post({
+      tipo: 'mensaje',
+      ...payload,
+    });
+  },
+
+  /**
+   * Obtiene el listado de mensajes para moderación.
+   * @returns Colección de mensajes devuelta por el backend.
+   */
+  async getMessages() {
+    if (!canReadMessagesFromBrowser()) {
+      return [];
     }
+
+    const messagesUrl = new URL(RSVP_ENDPOINT);
+    messagesUrl.searchParams.set('t', String(Date.now()));
+
+    const response = await fetch(messagesUrl.toString());
+
+    if (!response.ok) {
+      throw new Error('No se pudo obtener el listado de mensajes.');
+    }
+
+    const result = (await response.json()) as unknown;
+
+    if (!Array.isArray(result)) {
+      return [];
+    }
+
+    return result as QuinceGuestMessage[];
+  },
+
+  /**
+   * Marca un mensaje como aprobado y vuelve a persistir en backend.
+   * @param id Identificador del mensaje a aprobar.
+   * @returns Promesa resuelta cuando la operación finaliza.
+   */
+  async approveMessage(id: string) {
+    await post({
+      tipo: 'aprobar',
+      id,
+    });
   },
 };

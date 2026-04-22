@@ -27,6 +27,18 @@ export interface QuinceRsvpPayload {
   restricciones: string;
 }
 
+export interface QuinceMessagePayload {
+  nombre: string;
+  mensaje: string;
+}
+
+export interface QuinceGuestMessage {
+  id: string;
+  nombre: string;
+  mensaje: string;
+  aprobado: boolean;
+}
+
 export interface QuinceEventInfo {
   celebrationLabel: string;
   honoreeName: string;
@@ -51,6 +63,9 @@ export interface QuinceEventInfo {
 export interface QuinceInvitationService {
   getEventInfo(): QuinceEventInfo;
   submitRsvp(payload: QuinceRsvpPayload): Promise<void>;
+  submitMessage(payload: QuinceMessagePayload): Promise<void>;
+  getMessages(): Promise<QuinceGuestMessage[]>;
+  approveMessage(id: string): Promise<void>;
 }
 
 export interface QuinceInvitationViewModel {
@@ -63,8 +78,6 @@ export interface QuinceInvitationViewModel {
   isRsvpConfirmed: boolean;
   isRsvpSubmitting: boolean;
   rsvpError: string | null;
-  messageDraft: string;
-  isMessageSent: boolean;
   toggleMusic: () => void;
   updateFullName: (value: string) => void;
   increaseAdults: () => void;
@@ -75,6 +88,4 @@ export interface QuinceInvitationViewModel {
   updateDietaryRestriction: (value: string) => void;
   toggleWillAttend: () => void;
   submitRsvp: () => Promise<void>;
-  updateMessageDraft: (value: string) => void;
-  submitMessage: () => void;
 }

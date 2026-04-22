@@ -81,8 +81,6 @@ describe('QuinceInvitacionView', () => {
       isRsvpConfirmed: false,
       isRsvpSubmitting: false,
       rsvpError: null,
-      messageDraft: '',
-      isMessageSent: false,
       toggleMusic,
       updateFullName: jest.fn(),
       increaseAdults: jest.fn(),
@@ -93,13 +91,11 @@ describe('QuinceInvitacionView', () => {
       updateDietaryRestriction: jest.fn(),
       toggleWillAttend: jest.fn(),
       submitRsvp: jest.fn(),
-      updateMessageDraft: jest.fn(),
-      submitMessage: jest.fn(),
     };
 
     render(<QuinceInvitacionView viewModel={viewModel} />);
 
-    expect(screen.getByRole('heading', { name: /Luna/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: /Luna/i })).toBeTruthy();
     expect(screen.getAllByText(/Salon Central/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: /Confirmar asistencia/i })).toBeTruthy();
   });

@@ -90,8 +90,6 @@ export function useQuinceInvitacion(
   const [isRsvpConfirmed, setIsRsvpConfirmed] = useState(false);
   const [isRsvpSubmitting, setIsRsvpSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState<string | null>(null);
-  const [isMessageSent, setIsMessageSent] = useState(false);
-  const [messageDraft, setMessageDraft] = useState('');
   const [rsvpForm, setRsvpForm] = useState<QuinceRsvpForm>(() =>
     createInitialRsvpForm()
   );
@@ -215,19 +213,7 @@ export function useQuinceInvitacion(
     }
   }, [clearRsvpFeedback, rsvpForm, service]);
 
-  const updateMessageDraft = useCallback((value: string) => {
-    setIsMessageSent(false);
-    setMessageDraft(value);
-  }, []);
 
-  const submitMessage = useCallback(() => {
-    if (!messageDraft.trim()) {
-      return;
-    }
-
-    setIsMessageSent(true);
-    setMessageDraft('');
-  }, [messageDraft]);
 
   return useMemo(() => {
     const countdownLabel = buildCountdownLabel(countdown.days);
@@ -242,8 +228,6 @@ export function useQuinceInvitacion(
       isRsvpConfirmed,
       isRsvpSubmitting,
       rsvpError,
-      messageDraft,
-      isMessageSent,
       toggleMusic,
       updateFullName,
       increaseAdults,
@@ -254,8 +238,6 @@ export function useQuinceInvitacion(
       updateDietaryRestriction,
       toggleWillAttend,
       submitRsvp,
-      updateMessageDraft,
-      submitMessage,
     };
   }, [
     eventInfo,
@@ -265,8 +247,6 @@ export function useQuinceInvitacion(
     isRsvpConfirmed,
     isRsvpSubmitting,
     rsvpError,
-    messageDraft,
-    isMessageSent,
     toggleMusic,
     updateFullName,
     increaseAdults,
@@ -277,7 +257,5 @@ export function useQuinceInvitacion(
     updateDietaryRestriction,
     toggleWillAttend,
     submitRsvp,
-    updateMessageDraft,
-    submitMessage,
   ]);
 }

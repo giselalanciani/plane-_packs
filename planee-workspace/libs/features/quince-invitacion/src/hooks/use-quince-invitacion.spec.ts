@@ -28,13 +28,17 @@ function createMockService(
       galleryImages: [{ url: 'https://example.com/image.jpg', alt: 'Imagen' }],
     }),
     submitRsvp: async () => undefined,
+    submitMessage: async () => undefined,
+    getMessages: async () => [],
+    approveMessage: async () => undefined,
     ...overrides,
   };
 }
 
 describe('useQuinceInvitacion', () => {
-  it('should build the invitation view model', () => {
-    const { result } = renderHook(() => useQuinceInvitacion(createMockService()));
+  it('should build the invitation view model', async () => {
+    const service = createMockService();
+    const { result } = renderHook(() => useQuinceInvitacion(service));
 
     expect(result.current.eventInfo.honoreeName).toBe('Emma');
     expect(result.current.countdown.days).toBeGreaterThanOrEqual(0);
@@ -46,23 +50,18 @@ describe('useQuinceInvitacion', () => {
       result.current.increaseMinors();
       result.current.toggleMusic();
       result.current.toggleMusic();
-      result.current.updateMessageDraft('Hola Fran');
-    });
-
-    act(() => {
-      result.current.submitMessage();
     });
 
     expect(result.current.rsvpForm.adults).toBe(1);
     expect(result.current.rsvpForm.minors).toBe(1);
     expect(result.current.isMusicMuted).toBe(false);
-    expect(result.current.isMessageSent).toBe(true);
   });
 
   it('should validate the name before submitting RSVP', async () => {
     const submitRsvp = jest.fn();
+    const service = createMockService({ submitRsvp });
     const { result } = renderHook(() =>
-      useQuinceInvitacion(createMockService({ submitRsvp }))
+      useQuinceInvitacion(service)
     );
 
     await act(async () => {
@@ -82,9 +81,10 @@ describe('useQuinceInvitacion', () => {
           resolveSubmission = resolve;
         })
     );
+    const service = createMockService({ submitRsvp });
 
     const { result } = renderHook(() =>
-      useQuinceInvitacion(createMockService({ submitRsvp }))
+      useQuinceInvitacion(service)
     );
 
     act(() => {
