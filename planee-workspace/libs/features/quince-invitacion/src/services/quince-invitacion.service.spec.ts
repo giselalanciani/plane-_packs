@@ -4,7 +4,7 @@ describe('quinceInvitacionService', () => {
   it('should provide event info', () => {
     const result = quinceInvitacionService.getEventInfo();
 
-    expect(result.honoreeName).toBe('Sofia');
-    expect(result.schedule.length).toBeGreaterThan(0);
+    expect(result.honoreeName).toBe('FRAN');
+    expect(result.galleryImages.length).toBeGreaterThan(0);
   });
 });
