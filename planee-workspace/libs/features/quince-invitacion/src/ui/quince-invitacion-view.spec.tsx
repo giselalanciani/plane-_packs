@@ -79,6 +79,8 @@ describe('QuinceInvitacionView', () => {
         willAttend: true,
       },
       isRsvpConfirmed: false,
+      isRsvpSubmitting: false,
+      rsvpError: null,
       messageDraft: '',
       isMessageSent: false,
       toggleMusic,

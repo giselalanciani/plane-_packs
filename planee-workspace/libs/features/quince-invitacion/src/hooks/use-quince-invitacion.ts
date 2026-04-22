@@ -3,9 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { quinceInvitacionService } from '../services/quince-invitacion.service';
 import {
   QuinceCountdown,
-  QuinceRsvpForm,
   QuinceInvitationService,
   QuinceInvitationViewModel,
+  QuinceRsvpForm,
+  QuinceRsvpPayload,
 } from '../types/quince-invitacion.types';
 
 /**
@@ -61,6 +62,21 @@ function createInitialRsvpForm(): QuinceRsvpForm {
 }
 
 /**
+ * Normaliza el formulario para el payload requerido por el endpoint remoto.
+ * @param form Estado actual del formulario RSVP.
+ * @returns Objeto listo para ser serializado como JSON.
+ */
+function buildRsvpPayload(form: QuinceRsvpForm): QuinceRsvpPayload {
+  return {
+    nombre: form.fullName.trim(),
+    adultos: form.adults,
+    menores: form.minors,
+    nombres: form.attendeesNotes.trim(),
+    restricciones: form.dietaryRestriction.trim(),
+  };
+}
+
+/**
  * Encapsula la logica de negocio del feature de invitacion.
  * @param service Servicio de datos de la invitacion.
  * @returns View model listo para la capa de presentacion.
@@ -72,6 +88,8 @@ export function useQuinceInvitacion(
   const [currentTime, setCurrentTime] = useState(() => Date.now());
   const [isMusicMuted, setIsMusicMuted] = useState(false);
   const [isRsvpConfirmed, setIsRsvpConfirmed] = useState(false);
+  const [isRsvpSubmitting, setIsRsvpSubmitting] = useState(false);
+  const [rsvpError, setRsvpError] = useState<string | null>(null);
   const [isMessageSent, setIsMessageSent] = useState(false);
   const [messageDraft, setMessageDraft] = useState('');
   const [rsvpForm, setRsvpForm] = useState<QuinceRsvpForm>(() =>
@@ -94,69 +112,108 @@ export function useQuinceInvitacion(
     return buildCountdown(eventMs - currentTime);
   }, [eventInfo.eventDateIso, currentTime]);
 
+  const clearRsvpFeedback = useCallback(() => {
+    setIsRsvpConfirmed(false);
+    setRsvpError(null);
+  }, []);
+
   const toggleMusic = useCallback(() => {
     setIsMusicMuted((currentValue) => !currentValue);
   }, []);
 
-  const updateFullName = useCallback((value: string) => {
-    setRsvpForm((currentForm) => ({
-      ...currentForm,
-      fullName: value,
-    }));
-  }, []);
+  const updateFullName = useCallback(
+    (value: string) => {
+      clearRsvpFeedback();
+      setRsvpForm((currentForm) => ({
+        ...currentForm,
+        fullName: value,
+      }));
+    },
+    [clearRsvpFeedback]
+  );
 
   const increaseAdults = useCallback(() => {
+    clearRsvpFeedback();
     setRsvpForm((currentForm) => ({
       ...currentForm,
       adults: currentForm.adults + 1,
     }));
-  }, []);
+  }, [clearRsvpFeedback]);
 
   const decreaseAdults = useCallback(() => {
+    clearRsvpFeedback();
     setRsvpForm((currentForm) => ({
       ...currentForm,
       adults: Math.max(currentForm.adults - 1, 0),
     }));
-  }, []);
+  }, [clearRsvpFeedback]);
 
   const increaseMinors = useCallback(() => {
+    clearRsvpFeedback();
     setRsvpForm((currentForm) => ({
       ...currentForm,
       minors: currentForm.minors + 1,
     }));
-  }, []);
+  }, [clearRsvpFeedback]);
 
   const decreaseMinors = useCallback(() => {
+    clearRsvpFeedback();
     setRsvpForm((currentForm) => ({
       ...currentForm,
       minors: Math.max(currentForm.minors - 1, 0),
     }));
-  }, []);
+  }, [clearRsvpFeedback]);
 
-  const updateAttendeesNotes = useCallback((value: string) => {
-    setRsvpForm((currentForm) => ({
-      ...currentForm,
-      attendeesNotes: value,
-    }));
-  }, []);
+  const updateAttendeesNotes = useCallback(
+    (value: string) => {
+      clearRsvpFeedback();
+      setRsvpForm((currentForm) => ({
+        ...currentForm,
+        attendeesNotes: value,
+      }));
+    },
+    [clearRsvpFeedback]
+  );
 
-  const updateDietaryRestriction = useCallback((value: string) => {
-    setRsvpForm((currentForm) => ({
-      ...currentForm,
-      dietaryRestriction: value,
-    }));
-  }, []);
+  const updateDietaryRestriction = useCallback(
+    (value: string) => {
+      clearRsvpFeedback();
+      setRsvpForm((currentForm) => ({
+        ...currentForm,
+        dietaryRestriction: value,
+      }));
+    },
+    [clearRsvpFeedback]
+  );
 
   const toggleWillAttend = useCallback(() => {
+    clearRsvpFeedback();
     setRsvpForm((currentForm) => ({
       ...currentForm,
       willAttend: !currentForm.willAttend,
     }));
-  }, []);
+  }, [clearRsvpFeedback]);
 
-  const submitRsvp = useCallback(() => {
-    setIsRsvpConfirmed(true);
-  }, []);
+  const submitRsvp = useCallback(async () => {
+    clearRsvpFeedback();
+
+    if (!rsvpForm.fullName.trim()) {
+      setRsvpError('Por favor ingresá tu nombre.');
+      return;
+    }
+
+    setIsRsvpSubmitting(true);
+
+    try {
+      await service.submitRsvp(buildRsvpPayload(rsvpForm));
+      setIsRsvpConfirmed(true);
+      setRsvpForm(createInitialRsvpForm());
+    } catch {
+      setRsvpError('Hubo un error al enviar la confirmación');
+    } finally {
+      setIsRsvpSubmitting(false);
+    }
+  }, [clearRsvpFeedback, rsvpForm, service]);
 
   const updateMessageDraft = useCallback((value: string) => {
     setIsMessageSent(false);
@@ -183,6 +240,8 @@ export function useQuinceInvitacion(
       isMusicMuted,
       rsvpForm,
       isRsvpConfirmed,
+      isRsvpSubmitting,
+      rsvpError,
       messageDraft,
       isMessageSent,
       toggleMusic,
@@ -204,6 +263,8 @@ export function useQuinceInvitacion(
     isMusicMuted,
     rsvpForm,
     isRsvpConfirmed,
+    isRsvpSubmitting,
+    rsvpError,
     messageDraft,
     isMessageSent,
     toggleMusic,

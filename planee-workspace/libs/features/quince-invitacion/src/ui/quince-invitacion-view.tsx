@@ -1,7 +1,10 @@
 import { memo, useCallback, useEffect, useRef } from 'react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
+import { motion } from 'motion/react';
+import { Music, Volume2, VolumeX } from 'lucide-react';
 
 import { QuinceInvitationViewModel } from '../types/quince-invitacion.types';
+import { RsvpForm } from './rsvp-form';
 
 export interface QuinceInvitacionViewProps {
   viewModel: QuinceInvitationViewModel;
@@ -23,6 +26,8 @@ function QuinceInvitacionViewComponent({
     isMusicMuted,
     rsvpForm,
     isRsvpConfirmed,
+    isRsvpSubmitting,
+    rsvpError,
     messageDraft,
     isMessageSent,
   } = viewModel;
@@ -132,6 +137,7 @@ function QuinceInvitacionViewComponent({
   const heroRevealClassName = 'opacity-0 translate-y-4 animate-fade-slide-in';
   const sectionFrameClassName =
     'relative snap-start px-5 py-20 sm:py-24';
+  const isPlaying = !isMusicMuted;
   const modernCardClassName =
     'rounded-[24px] border border-invitation-silver/30 bg-gradient-to-br from-white via-invitation-mist to-white shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur';
   const sectionEyebrowClassName =
@@ -155,73 +161,81 @@ function QuinceInvitacionViewComponent({
         muted={isMusicMuted}
       />
 
-      <button
+      <motion.button
         type="button"
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 2 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => {
           void handleMusicToggle();
         }}
-        className="fixed right-5 top-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-invitation-silver/80 bg-invitation-night/88 text-invitation-silver/90 shadow-[0_10px_30px_rgba(10,26,47,0.22)] transition-transform duration-200 hover:scale-[1.08] active:scale-95"
-        aria-label={
-          isMusicMuted
-            ? 'Activar musica de fondo'
-            : 'Silenciar musica de fondo'
-        }
+        className="fixed right-6 top-6 z-50 flex items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-invitation-night to-invitation-nightSoft p-4 text-invitation-silver shadow-2xl backdrop-blur-md transition-all hover:shadow-[0_0_30px_rgba(192,192,192,0.5)]"
+        aria-label={isPlaying ? 'Pausar musica' : 'Reproducir musica'}
       >
-        {isMusicMuted ? (
-          <svg
-            className="h-[18px] w-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 6.75L17 12L8 17.25V6.75Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
+        {isPlaying && (
+          <>
+            <motion.div
+              className="pointer-events-none absolute inset-0 rounded-full bg-invitation-silver/20"
+              animate={{
+                scale: [1, 1.5],
+                opacity: [0.5, 0],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+              }}
             />
-          </svg>
-        ) : (
-          <svg
-            className="h-[18px] w-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M8.5 6V18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
+            <motion.div
+              className="pointer-events-none absolute inset-0 rounded-full bg-invitation-silver/20"
+              animate={{
+                scale: [1, 1.5],
+                opacity: [0.5, 0],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                delay: 0.75,
+              }}
             />
-            <path
-              d="M15.5 6V18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
+          </>
         )}
-        <span className="pointer-events-none absolute -left-5 top-1/2 hidden -translate-y-1/2 items-end gap-1 sm:flex">
-          <span
-            className={`w-1 rounded-full bg-invitation-white transition-opacity ${
-              isMusicMuted ? 'h-1 opacity-0' : 'animate-wave opacity-90'
-            }`}
-          />
-          <span
-            className={`w-1 rounded-full bg-invitation-white transition-opacity [animation-delay:180ms] ${
-              isMusicMuted ? 'h-2 opacity-0' : 'animate-wave opacity-90'
-            }`}
-          />
-          <span
-            className={`w-1 rounded-full bg-invitation-white transition-opacity [animation-delay:320ms] ${
-              isMusicMuted ? 'h-1 opacity-0' : 'animate-wave opacity-90'
-            }`}
-          />
-        </span>
-      </button>
+
+        <motion.div
+          className="relative z-[1]"
+          animate={isPlaying ? { rotate: 360 } : { rotate: 0 }}
+          transition={{
+            duration: 3,
+            repeat: isPlaying ? Infinity : 0,
+            ease: 'linear',
+          }}
+        >
+          <Music className="h-6 w-6 text-invitation-silver" />
+        </motion.div>
+
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{
+            scale: isPlaying ? 1 : 0,
+            opacity: isPlaying ? 1 : 0,
+          }}
+          className="absolute -bottom-1 -right-1 z-[2] rounded-full bg-green-500 p-1 text-white"
+        >
+          <Volume2 className="h-3 w-3" />
+        </motion.div>
+
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{
+            scale: isPlaying ? 0 : 1,
+            opacity: isPlaying ? 0 : 1,
+          }}
+          className="absolute -bottom-1 -right-1 z-[2] rounded-full bg-red-500 p-1 text-white"
+        >
+          <VolumeX className="h-3 w-3" />
+        </motion.div>
+      </motion.button>
 
       <section className="relative snap-start overflow-hidden rounded-b-[2rem] bg-invitation-night text-invitation-white">
         <img
@@ -445,147 +459,22 @@ function QuinceInvitacionViewComponent({
               Confirmar asistencia
             </h2>
 
-            <form
-              className="mt-5 space-y-4"
-              onSubmit={(event) => {
-                event.preventDefault();
-                viewModel.submitRsvp();
-              }}
-            >
-              <div>
-                <label htmlFor="full-name" className="text-sm font-medium text-invitation-nightSoft">
-                  Nombre y apellido
-                </label>
-                <input
-                  id="full-name"
-                  value={rsvpForm.fullName}
-                  onChange={(event) => viewModel.updateFullName(event.target.value)}
-                  placeholder="Tu nombre completo"
-                  className="mt-2 h-12 w-full rounded-xl border border-invitation-stroke bg-invitation-white px-3 text-base outline-none focus:border-invitation-nightSoft"
-                />
-              </div>
-
-              <div>
-                <p className="text-sm font-medium text-invitation-nightSoft">
-                  Cantidad de asistentes
-                </p>
-
-                <div className="mt-2 space-y-3">
-                  <div className="flex h-12 items-center justify-between rounded-xl border border-invitation-silver/30 bg-white/75 px-3 shadow-[0_6px_18px_rgba(10,26,47,0.03)]">
-                    <p className="text-base">Adultos</p>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={viewModel.decreaseAdults}
-                        className="h-8 w-8 rounded-lg border border-invitation-silver text-lg transition-transform duration-100 active:scale-90"
-                        aria-label="Disminuir adultos"
-                      >
-                        -
-                      </button>
-                      <p className="w-6 text-center text-base">{rsvpForm.adults}</p>
-                      <button
-                        type="button"
-                        onClick={viewModel.increaseAdults}
-                        className="h-8 w-8 rounded-lg border border-invitation-silver text-lg transition-transform duration-100 active:scale-90"
-                        aria-label="Aumentar adultos"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex h-12 items-center justify-between rounded-xl border border-invitation-silver/30 bg-white/75 px-3 shadow-[0_6px_18px_rgba(10,26,47,0.03)]">
-                    <p className="text-base">Menores</p>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={viewModel.decreaseMinors}
-                        className="h-8 w-8 rounded-lg border border-invitation-silver text-lg transition-transform duration-100 active:scale-90"
-                        aria-label="Disminuir menores"
-                      >
-                        -
-                      </button>
-                      <p className="w-6 text-center text-base">{rsvpForm.minors}</p>
-                      <button
-                        type="button"
-                        onClick={viewModel.increaseMinors}
-                        className="h-8 w-8 rounded-lg border border-invitation-silver text-lg transition-transform duration-100 active:scale-90"
-                        aria-label="Aumentar menores"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="attendees-notes"
-                  className="text-sm font-medium text-invitation-nightSoft"
-                >
-                  Indicar nombres de los asistentes
-                </label>
-                <textarea
-                  id="attendees-notes"
-                  value={rsvpForm.attendeesNotes}
-                  onChange={(event) => viewModel.updateAttendeesNotes(event.target.value)}
-                  placeholder="Nombres de todos los asistentes"
-                  className="mt-2 h-[100px] w-full rounded-xl border border-invitation-stroke px-3 py-3 text-base outline-none focus:border-invitation-nightSoft"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="dietary-restriction"
-                  className="text-sm font-medium text-invitation-nightSoft"
-                >
-                  ¿Alguna restricción alimentaria? (opcional)
-                </label>
-                <select
-                  id="dietary-restriction"
-                  value={rsvpForm.dietaryRestriction}
-                  onChange={(event) =>
-                    viewModel.updateDietaryRestriction(event.target.value)
-                  }
-                  className="mt-2 h-12 w-full rounded-xl border border-invitation-stroke px-3 text-base outline-none focus:border-invitation-nightSoft"
-                >
-                  {dietaryOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <label className="flex items-center gap-2 text-sm text-invitation-nightSoft">
-                <input
-                  type="checkbox"
-                  checked={!rsvpForm.willAttend}
-                  onChange={viewModel.toggleWillAttend}
-                  className="h-4 w-4 rounded border-invitation-silver"
-                />
-                En caso de no poder asistir, no asistiré
-              </label>
-
-              <button
-                type="submit"
-                className="inline-flex h-[52px] w-full items-center justify-center rounded-[14px] bg-invitation-night text-base font-semibold text-invitation-white shadow-[0_8px_24px_rgba(10,26,47,0.18)] transition-transform duration-200 hover:scale-105 hover:shadow-lg active:scale-95"
-              >
-                Confirmar asistencia
-              </button>
-
-              <p
-                className={`rounded-xl bg-invitation-success px-3 py-2 text-center text-sm text-invitation-night transition-all duration-500 ${
-                  isRsvpConfirmed
-                    ? 'scale-100 opacity-100'
-                    : 'pointer-events-none scale-95 opacity-0'
-                }`}
-                role="status"
-              >
-                Confirmación enviada correctamente.
-              </p>
-            </form>
+            <RsvpForm
+              dietaryOptions={dietaryOptions}
+              rsvpForm={rsvpForm}
+              isRsvpConfirmed={isRsvpConfirmed}
+              isRsvpSubmitting={isRsvpSubmitting}
+              rsvpError={rsvpError}
+              onSubmit={viewModel.submitRsvp}
+              onFullNameChange={viewModel.updateFullName}
+              onIncreaseAdults={viewModel.increaseAdults}
+              onDecreaseAdults={viewModel.decreaseAdults}
+              onIncreaseMinors={viewModel.increaseMinors}
+              onDecreaseMinors={viewModel.decreaseMinors}
+              onAttendeesNotesChange={viewModel.updateAttendeesNotes}
+              onDietaryRestrictionChange={viewModel.updateDietaryRestriction}
+              onToggleWillAttend={viewModel.toggleWillAttend}
+            />
           </article>
 
           <div className="mt-8 space-y-6 lg:mt-0">
