@@ -23,7 +23,7 @@ function InfoClaveComponent({
     onScrollUbicacion,
 }: InfoClaveProps) {
     return (
-        <section className="relative overflow-hidden rounded-[24px] border border-invitation-silver/30 bg-gradient-to-br from-white via-invitation-mist to-white p-5 shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur">
+        <section className="relative overflow-hidden rounded-[24px] border border-invitation-silver/30 p-5 shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur" style={{ backgroundImage: 'url(/fondo_cards_silk.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
             <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-invitation-silver/20 to-transparent" />
 
             <div className="relative">

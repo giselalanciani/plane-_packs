@@ -231,7 +231,8 @@ function QuinceInvitacionViewComponent({
         'relative snap-start px-5 py-20 sm:py-24';
     const isPlaying = !isMusicMuted && isAudioPlaying;
     const modernCardClassName =
-        'rounded-[24px] border border-invitation-silver/30 bg-gradient-to-br from-white via-invitation-mist to-white shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur';
+        'rounded-[24px] border border-invitation-silver/30 shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur';
+    const silkStyle = { backgroundImage: 'url(/fondo_cards_silk.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' } as const;
     const sectionEyebrowClassName =
         'mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-invitation-nightSoft/70';
 
@@ -449,7 +450,7 @@ function QuinceInvitacionViewComponent({
                     id="ubicacion"
                     className="mx-auto max-w-[390px] sm:max-w-[540px] lg:max-w-[1100px]"
                 >
-                    <div className="rounded-[28px] border border-invitation-silver/35 bg-gradient-to-br from-white via-white to-invitation-mist p-5 shadow-[0_20px_50px_rgba(10,26,47,0.08)] sm:p-8">
+                    <div className="rounded-[28px] border border-invitation-silver/35 p-5 shadow-[0_20px_50px_rgba(10,26,47,0.08)] sm:p-8" style={silkStyle}>
                         <p className={sectionEyebrowClassName}>Ubicación</p>
                         <h2 className="text-center font-display text-[28px] font-medium text-invitation-night">
                             ¿Cómo llegar?
@@ -514,7 +515,7 @@ function QuinceInvitacionViewComponent({
 
             <section className={`relative snap-start px-5 pb-20 ${revealClassName}`} data-reveal>
                 <div className="mx-auto max-w-[390px] sm:max-w-[540px] lg:grid lg:max-w-[1100px] lg:grid-cols-2 lg:gap-8">
-                    <article className={`${modernCardClassName} p-5`}>
+                    <article className={`${modernCardClassName} p-5`} style={silkStyle}>
                         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-invitation-nightSoft/65">
                             RSVP
                         </p>

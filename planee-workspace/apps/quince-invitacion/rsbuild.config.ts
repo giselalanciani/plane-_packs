@@ -17,7 +17,7 @@ export default defineConfig({
     port: 4200,
   },
   output: {
-    copy: [{ from: './src/logo-favicon.png' }, { from: './src/assets' }],
+    copy: [{ from: './src/logo-favicon.png' }, { from: './src/fondo_cards_silk.jpg' }, { from: './src/assets' }],
 
     target: 'web',
     distPath: {

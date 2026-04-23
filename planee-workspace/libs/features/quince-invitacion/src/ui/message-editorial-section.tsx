@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { motion } from 'motion/react';
 import { Mail, Sparkles } from 'lucide-react';
 
 import { QuinceGuestMessage } from '../types/quince-invitacion.types';
@@ -33,6 +32,7 @@ function MessageEditorialSectionComponent({
   onSubmit,
 }: MessageEditorialSectionProps) {
   const approvedMessages = guestMessages.filter((message) => message.aprobado);
+  void approvedMessages;
 
   return (
     <article className="relative overflow-hidden rounded-[32px] border border-white/10 bg-invitation-night px-5 py-20 text-invitation-white shadow-[0_30px_90px_rgba(6,14,28,0.45)] sm:px-8 lg:px-10">
@@ -58,38 +58,6 @@ function MessageEditorialSectionComponent({
             </span>
           </p>
         </div>
-
-        {approvedMessages.length > 0 ? (
-          <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
-            {approvedMessages.map((message, index) => {
-              const alignmentClassName = index % 2 === 0 ? 'mr-auto' : 'ml-auto';
-
-              return (
-                <motion.blockquote
-                  key={message.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.55, delay: index * 0.08 }}
-                  whileHover={{ scale: 1.015, y: -2 }}
-                  className={`group relative w-full max-w-[320px] overflow-hidden rounded-[20px] border border-white/10 bg-white/5 px-5 py-5 shadow-[0_8px_20px_rgba(0,0,0,0.1)] backdrop-blur-[10px] transition-transform duration-200 ${alignmentClassName} sm:max-w-[360px]`}
-                >
-                  <div className="absolute inset-x-5 top-0 h-px bg-white/5" />
-                  <p className="text-base italic leading-[1.5] text-white/90">
-                    "{message.mensaje}"
-                  </p>
-                  <footer className="mt-4 text-right text-[13px] text-white/60">
-                    — {message.nombre || 'Anónimo'}
-                  </footer>
-                </motion.blockquote>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="mt-8 text-center text-sm text-white/65 sm:mt-10">
-            Todavía no hay dedicatorias aprobadas.
-          </p>
-        )}
 
         <form
           className="mt-8 rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-[14px] sm:mt-10"
