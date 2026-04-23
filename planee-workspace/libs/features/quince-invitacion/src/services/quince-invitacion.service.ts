@@ -23,19 +23,76 @@ async function post(payload: unknown) {
 }
 
 /**
- * Determina si el navegador puede leer mensajes desde el endpoint actual.
- * @returns true cuando el endpoint comparte origin con la app o no hay window disponible.
+ * Convierte distintos formatos de aprobación del backend a booleano.
+ * Si no existe dato de aprobación, asume aprobado para listados públicos.
+ * @param value Valor crudo devuelto por Apps Script.
+ * @returns Estado booleano de aprobación.
  */
-function canReadMessagesFromBrowser(): boolean {
-  if (typeof window === 'undefined') {
-    return true;
+function normalizeApproval(value: unknown): boolean {
+  if (typeof value === 'boolean') {
+    return value;
   }
 
-  try {
-    return new URL(RSVP_ENDPOINT).origin === window.location.origin;
-  } catch {
-    return false;
+  if (typeof value === 'number') {
+    return value !== 0;
   }
+
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+
+    if (
+      normalized === 'si' ||
+      normalized === 'sí' ||
+      normalized === 'true' ||
+      normalized === '1' ||
+      normalized === 'aprobado'
+    ) {
+      return true;
+    }
+
+    if (
+      normalized === 'no' ||
+      normalized === 'false' ||
+      normalized === '0' ||
+      normalized === 'pendiente'
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Normaliza el arreglo de mensajes recibido desde Apps Script.
+ * @param input Valor crudo recibido del endpoint.
+ * @returns Colección tipada de mensajes.
+ */
+function normalizeMessages(input: unknown): QuinceGuestMessage[] {
+  if (!Array.isArray(input)) {
+    return [];
+  }
+
+  return input
+    .map((item, index) => {
+      if (typeof item !== 'object' || item === null) {
+        return null;
+      }
+
+      const raw = item as Record<string, unknown>;
+      const approvalValue =
+        raw.aprobado ?? raw.aprobacion ?? raw.aprobación ?? raw.estado;
+
+      return {
+        id: String(raw.id ?? raw.timestamp ?? raw.fecha ?? index),
+        nombre: String(raw.nombre ?? raw.name ?? 'Invitado/a'),
+        mensaje: String(raw.mensaje ?? raw.message ?? ''),
+        aprobado: normalizeApproval(approvalValue),
+      };
+    })
+    .filter((message): message is QuinceGuestMessage => {
+      return message !== null && message.mensaje.trim().length > 0;
+    });
 }
 
 const EVENT_INFO: QuinceEventInfo = {
@@ -112,14 +169,13 @@ export const quinceInvitacionService: QuinceInvitationService = {
    * @returns Colección de mensajes devuelta por el backend.
    */
   async getMessages() {
-    if (!canReadMessagesFromBrowser()) {
-      return [];
-    }
-
     const messagesUrl = new URL(RSVP_ENDPOINT);
     messagesUrl.searchParams.set('t', String(Date.now()));
 
-    const response = await fetch(messagesUrl.toString());
+    const response = await fetch(messagesUrl.toString(), {
+      method: 'GET',
+      cache: 'no-store',
+    });
 
     if (!response.ok) {
       throw new Error('No se pudo obtener el listado de mensajes.');
@@ -127,11 +183,30 @@ export const quinceInvitacionService: QuinceInvitationService = {
 
     const result = (await response.json()) as unknown;
 
-    if (!Array.isArray(result)) {
+    if (Array.isArray(result)) {
+      return normalizeMessages(result);
+    }
+
+    if (typeof result !== 'object' || result === null) {
       return [];
     }
 
-    return result as QuinceGuestMessage[];
+    const messagesValue = (result as { messages?: unknown; mensajes?: unknown; data?: unknown }).messages;
+    if (messagesValue !== undefined) {
+      return normalizeMessages(messagesValue);
+    }
+
+    const mensajesValue = (result as { mensajes?: unknown }).mensajes;
+    if (mensajesValue !== undefined) {
+      return normalizeMessages(mensajesValue);
+    }
+
+    const dataValue = (result as { data?: unknown }).data;
+    if (dataValue !== undefined) {
+      return normalizeMessages(dataValue);
+    }
+
+    return [];
   },
 
   /**

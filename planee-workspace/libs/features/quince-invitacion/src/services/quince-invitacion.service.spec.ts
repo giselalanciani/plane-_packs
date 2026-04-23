@@ -77,4 +77,80 @@ describe('quinceInvitacionService', () => {
       }
     );
   });
+
+  it('should fetch messages as array from endpoint', async () => {
+    const fetchSpy = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [
+        {
+          id: '1',
+          nombre: 'Ana',
+          mensaje: 'Feliz cumple',
+          aprobado: true,
+        },
+      ],
+    } as Response);
+
+    global.fetch = fetchSpy as typeof fetch;
+
+    const result = await quinceInvitacionService.getMessages();
+
+    expect(fetchSpy).toHaveBeenCalled();
+    expect(result).toHaveLength(1);
+    expect(result[0]?.nombre).toBe('Ana');
+    expect(result[0]?.aprobado).toBe(true);
+  });
+
+  it('should fetch messages from object payload when backend wraps data', async () => {
+    const fetchSpy = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        messages: [
+          {
+            id: '2',
+            nombre: 'Luis',
+            mensaje: 'Que la pases genial',
+            aprobado: true,
+          },
+        ],
+      }),
+    } as Response);
+
+    global.fetch = fetchSpy as typeof fetch;
+
+    const result = await quinceInvitacionService.getMessages();
+
+    expect(result).toHaveLength(1);
+    expect(result[0]?.nombre).toBe('Luis');
+  });
+
+  it('should normalize string approval values from backend', async () => {
+    const fetchSpy = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        mensajes: [
+          {
+            id: '10',
+            nombre: 'Sofi',
+            mensaje: 'Hermosa noche',
+            aprobacion: 'si',
+          },
+          {
+            id: '11',
+            nombre: 'Carlos',
+            mensaje: 'Pendiente',
+            aprobacion: 'no',
+          },
+        ],
+      }),
+    } as Response);
+
+    global.fetch = fetchSpy as typeof fetch;
+
+    const result = await quinceInvitacionService.getMessages();
+
+    expect(result).toHaveLength(2);
+    expect(result[0]?.aprobado).toBe(true);
+    expect(result[1]?.aprobado).toBe(false);
+  });
 });

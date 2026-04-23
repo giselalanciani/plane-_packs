@@ -1,46 +1,20 @@
 import { memo } from 'react';
 import { motion } from 'motion/react';
+import { Mail, Sparkles } from 'lucide-react';
 
-interface EditorialMessageCard {
-  id: string;
-  author: string;
-  content: string;
-}
+import { QuinceGuestMessage } from '../types/quince-invitacion.types';
 
 export interface MessageEditorialSectionProps {
   honoreeName: string;
+  guestMessages: QuinceGuestMessage[];
   messageDraft: string;
+  messageSignature: string;
+  isMessageSubmitting: boolean;
   isMessageSent: boolean;
   onMessageDraftChange: (value: string) => void;
+  onMessageSignatureChange: (value: string) => void;
   onSubmit: () => void;
 }
-
-const featuredMessages: EditorialMessageCard[] = [
-  {
-    id: 'mama',
-    author: 'Mamá',
-    content:
-      'Que esta noche quede escrita en tu memoria como una página luminosa, llena de abrazos, música y sueños que recién empiezan.',
-  },
-  {
-    id: 'abuela',
-    author: 'Abuela',
-    content:
-      'Sos ternura, fuerza y alegría. Que cada paso de esta nueva etapa conserve tu luz y tu manera tan linda de emocionar.',
-  },
-  {
-    id: 'amigas',
-    author: 'Tus amigas',
-    content:
-      'Deseamos que esta celebración tenga la elegancia de tus sueños y la calidez de todos los que te queremos cerca.',
-  },
-  {
-    id: 'familia',
-    author: 'La familia',
-    content:
-      'Hoy celebramos tu historia, pero también todo lo hermoso que todavía está por escribirse para vos.',
-  },
-];
 
 /**
  * Renderiza la sección editorial de mensajes con estética inspirada en un libro premium.
@@ -49,11 +23,17 @@ const featuredMessages: EditorialMessageCard[] = [
  */
 function MessageEditorialSectionComponent({
   honoreeName,
+  guestMessages,
   messageDraft,
+  messageSignature,
+  isMessageSubmitting,
   isMessageSent,
   onMessageDraftChange,
+  onMessageSignatureChange,
   onSubmit,
 }: MessageEditorialSectionProps) {
+  const approvedMessages = guestMessages.filter((message) => message.aprobado);
+
   return (
     <article className="relative overflow-hidden rounded-[32px] border border-white/10 bg-invitation-night px-5 py-20 text-invitation-white shadow-[0_30px_90px_rgba(6,14,28,0.45)] sm:px-8 lg:px-10">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.04),transparent_32%,rgba(255,255,255,0.02))]" />
@@ -66,38 +46,50 @@ function MessageEditorialSectionComponent({
             Mensajes
           </p>
           <h2 className="mt-3 font-display text-[28px] font-medium text-white sm:text-[32px]">
-            Mensajes para {honoreeName} <span aria-hidden="true">💙</span>
+            <span className="inline-flex items-center gap-2">
+              Dejá tu dedicatoria para este día especial
+              <Sparkles className="h-4 w-4 text-invitation-silver" aria-hidden="true" />
+            </span>
           </h2>
           <p className="mx-auto mt-4 max-w-[280px] text-[15px] leading-relaxed text-white/70 sm:max-w-none sm:text-base">
-            Dejá tu dedicatoria para este día especial <span aria-hidden="true">✨</span>
+            <span className="inline-flex items-center gap-2">
+              Podés escribirle unas palabras y firmar como quieras
+              <Mail className="h-4 w-4 text-invitation-silver" aria-hidden="true" />
+            </span>
           </p>
         </div>
 
-        <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
-          {featuredMessages.map((message, index) => {
-            const alignmentClassName = index % 2 === 0 ? 'mr-auto' : 'ml-auto';
+        {approvedMessages.length > 0 ? (
+          <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
+            {approvedMessages.map((message, index) => {
+              const alignmentClassName = index % 2 === 0 ? 'mr-auto' : 'ml-auto';
 
-            return (
-              <motion.blockquote
-                key={message.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{ duration: 0.55, delay: index * 0.08 }}
-                whileHover={{ scale: 1.015, y: -2 }}
-                className={`group relative w-full max-w-[320px] overflow-hidden rounded-[20px] border border-white/10 bg-white/5 px-5 py-5 shadow-[0_8px_20px_rgba(0,0,0,0.1)] backdrop-blur-[10px] transition-transform duration-200 ${alignmentClassName} sm:max-w-[360px]`}
-              >
-                <div className="absolute inset-x-5 top-0 h-px bg-white/5" />
-                <p className="text-base italic leading-[1.5] text-white/90">
-                  "{message.content}"
-                </p>
-                <footer className="mt-4 text-right text-[13px] text-white/60">
-                  — {message.author}
-                </footer>
-              </motion.blockquote>
-            );
-          })}
-        </div>
+              return (
+                <motion.blockquote
+                  key={message.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.55, delay: index * 0.08 }}
+                  whileHover={{ scale: 1.015, y: -2 }}
+                  className={`group relative w-full max-w-[320px] overflow-hidden rounded-[20px] border border-white/10 bg-white/5 px-5 py-5 shadow-[0_8px_20px_rgba(0,0,0,0.1)] backdrop-blur-[10px] transition-transform duration-200 ${alignmentClassName} sm:max-w-[360px]`}
+                >
+                  <div className="absolute inset-x-5 top-0 h-px bg-white/5" />
+                  <p className="text-base italic leading-[1.5] text-white/90">
+                    "{message.mensaje}"
+                  </p>
+                  <footer className="mt-4 text-right text-[13px] text-white/60">
+                    — {message.nombre || 'Anónimo'}
+                  </footer>
+                </motion.blockquote>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="mt-8 text-center text-sm text-white/65 sm:mt-10">
+            Todavía no hay dedicatorias aprobadas.
+          </p>
+        )}
 
         <form
           className="mt-8 rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-[14px] sm:mt-10"
@@ -114,19 +106,49 @@ function MessageEditorialSectionComponent({
           </label>
           <textarea
             id="quince-message-editor"
+            autoFocus
             value={messageDraft}
             onChange={(event) => {
               onMessageDraftChange(event.target.value);
             }}
-            placeholder="Escribí tu mensaje aquí..."
-            className="h-[128px] w-full rounded-[20px] border border-white/10 bg-white/5 px-4 py-4 text-base italic leading-relaxed text-white outline-none placeholder:text-white/35 focus:border-white/25"
+            placeholder={`Tu mensaje para ${honoreeName}...`}
+            className="h-[144px] w-full resize-none rounded-[20px] border border-white/10 bg-white/5 px-4 py-4 text-base italic leading-relaxed text-white outline-none placeholder:text-white/35 focus:border-white/25"
           />
+
+          <label
+            htmlFor="quince-message-signature"
+            className="mb-3 mt-4 block text-[12px] font-semibold uppercase tracking-[0.18em] text-white/55"
+          >
+            Firma
+          </label>
+          <input
+            id="quince-message-signature"
+            type="text"
+            value={messageSignature}
+            onChange={(event) => {
+              onMessageSignatureChange(event.target.value);
+            }}
+            placeholder="¿Cómo querés firmar? (Ej: Gise, Familia Pérez)"
+            className="w-full rounded-[16px] border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-white/25"
+          />
+          <p className="mt-2 text-xs text-white/55">
+            Opcional: si no completás este campo, se publica como Anónimo.
+          </p>
+
           <div className="mt-5 flex flex-col items-center gap-3">
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-invitation-nightSoft px-5 py-3 text-base font-semibold text-white shadow-[0_0_30px_rgba(30,58,95,0.35)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(30,58,95,0.5)] active:scale-[0.98]"
+              disabled={isMessageSubmitting}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/10 bg-invitation-nightSoft px-5 py-3 text-base font-semibold text-white shadow-[0_0_30px_rgba(30,58,95,0.35)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(30,58,95,0.5)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Dejar un mensaje <span aria-hidden="true">✨</span>
+              {isMessageSubmitting ? (
+                'Enviando...'
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  Enviar dedicatoria
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                </span>
+              )}
             </button>
             <p
               className={`rounded-full border border-white/10 bg-white/10 px-4 py-2 text-center text-sm text-white/80 transition-all duration-500 ${
@@ -136,7 +158,10 @@ function MessageEditorialSectionComponent({
               }`}
               role="status"
             >
-              Mensaje enviado.
+              <span className="inline-flex items-center gap-2">
+                Gracias por tu mensaje
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </span>
             </p>
           </div>
         </form>

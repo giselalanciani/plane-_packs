@@ -73,6 +73,11 @@ export interface QuinceInvitationViewModel {
   countdown: QuinceCountdown;
   countdownLabel: string;
   dietaryOptions: string[];
+  guestMessages: QuinceGuestMessage[];
+  messageDraft: string;
+  messageSignature: string;
+  isMessageSubmitting: boolean;
+  isMessageSent: boolean;
   isMusicMuted: boolean;
   rsvpForm: QuinceRsvpForm;
   isRsvpConfirmed: boolean;
@@ -88,4 +93,7 @@ export interface QuinceInvitationViewModel {
   updateDietaryRestriction: (value: string) => void;
   toggleWillAttend: () => void;
   submitRsvp: () => Promise<void>;
+  updateMessageDraft: (value: string) => void;
+  updateMessageSignature: (value: string) => void;
+  submitMessage: () => Promise<void>;
 }

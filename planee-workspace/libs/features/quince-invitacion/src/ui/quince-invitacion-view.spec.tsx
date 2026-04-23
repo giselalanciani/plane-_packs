@@ -69,6 +69,11 @@ describe('QuinceInvitacionView', () => {
       },
       countdownLabel: 'Faltan 100 dias',
       dietaryOptions: ['Ninguna'],
+      guestMessages: [],
+      messageDraft: '',
+      messageSignature: '',
+      isMessageSubmitting: false,
+      isMessageSent: false,
       isMusicMuted: true,
       rsvpForm: {
         fullName: '',
@@ -91,6 +96,9 @@ describe('QuinceInvitacionView', () => {
       updateDietaryRestriction: jest.fn(),
       toggleWillAttend: jest.fn(),
       submitRsvp: jest.fn(),
+      updateMessageDraft: jest.fn(),
+      updateMessageSignature: jest.fn(),
+      submitMessage: jest.fn(),
     };
 
     render(<QuinceInvitacionView viewModel={viewModel} />);

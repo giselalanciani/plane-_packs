@@ -62,7 +62,7 @@ describe('RsvpForm', () => {
     );
 
     expect(
-      screen.queryByText('¡Gracias! Tu asistencia fue confirmada ✨')
+      screen.queryByText('¡Gracias! Tu asistencia fue confirmada')
     ).toBeTruthy();
     expect(
       screen.queryByText('Hubo un error al enviar la confirmación')

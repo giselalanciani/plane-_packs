@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { quinceInvitacionService } from '../services/quince-invitacion.service';
 import {
   QuinceCountdown,
+  QuinceGuestMessage,
+  QuinceMessagePayload,
   QuinceInvitationService,
   QuinceInvitationViewModel,
   QuinceRsvpForm,
@@ -77,6 +79,22 @@ function buildRsvpPayload(form: QuinceRsvpForm): QuinceRsvpPayload {
 }
 
 /**
+ * Construye el payload del mensaje para el endpoint remoto.
+ * @param message Texto de dedicatoria escrito por la persona invitada.
+ * @param signature Firma elegida para la dedicatoria.
+ * @returns Objeto serializable para enviar el mensaje.
+ */
+function buildMessagePayload(
+  message: string,
+  signature: string
+): QuinceMessagePayload {
+  return {
+    nombre: signature.trim() || 'Anónimo',
+    mensaje: message.trim(),
+  };
+}
+
+/**
  * Encapsula la logica de negocio del feature de invitacion.
  * @param service Servicio de datos de la invitacion.
  * @returns View model listo para la capa de presentacion.
@@ -90,6 +108,11 @@ export function useQuinceInvitacion(
   const [isRsvpConfirmed, setIsRsvpConfirmed] = useState(false);
   const [isRsvpSubmitting, setIsRsvpSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState<string | null>(null);
+  const [isMessageSubmitting, setIsMessageSubmitting] = useState(false);
+  const [isMessageSent, setIsMessageSent] = useState(false);
+  const [messageDraft, setMessageDraft] = useState('');
+  const [messageSignature, setMessageSignature] = useState('');
+  const [messages, setMessages] = useState<QuinceGuestMessage[]>([]);
   const [rsvpForm, setRsvpForm] = useState<QuinceRsvpForm>(() =>
     createInitialRsvpForm()
   );
@@ -213,6 +236,73 @@ export function useQuinceInvitacion(
     }
   }, [clearRsvpFeedback, rsvpForm, service]);
 
+  const updateMessageDraft = useCallback((value: string) => {
+    setIsMessageSent(false);
+    setMessageDraft(value);
+  }, []);
+
+  const updateMessageSignature = useCallback((value: string) => {
+    setIsMessageSent(false);
+    setMessageSignature(value);
+  }, []);
+
+  const fetchMessages = useCallback(async () => {
+    try {
+      const data = await service.getMessages();
+      setMessages(data);
+    } catch {
+      // Evita romper la UI principal cuando falla la carga de mensajes.
+    }
+  }, [service]);
+
+  useEffect(() => {
+    void fetchMessages();
+
+    const intervalId = window.setInterval(() => {
+      void fetchMessages();
+    }, 10000);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [fetchMessages]);
+
+  const submitMessage = useCallback(async () => {
+    if (!messageDraft.trim() || isMessageSubmitting) {
+      return;
+    }
+
+    setIsMessageSubmitting(true);
+
+    try {
+      await service.submitMessage(
+        buildMessagePayload(messageDraft, messageSignature)
+      );
+      await fetchMessages();
+      setIsMessageSent(true);
+      setMessageDraft('');
+      setMessageSignature('');
+    } catch {
+      setIsMessageSent(false);
+    } finally {
+      setIsMessageSubmitting(false);
+    }
+  }, [fetchMessages, isMessageSubmitting, messageDraft, messageSignature, service]);
+
+  useEffect(() => {
+    if (!isMessageSent) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setIsMessageSent(false);
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [isMessageSent]);
+
 
 
   return useMemo(() => {
@@ -223,6 +313,11 @@ export function useQuinceInvitacion(
       countdown,
       countdownLabel,
       dietaryOptions: ['Ninguna', 'Vegetariano', 'Vegano', 'Celiaco', 'Otro'],
+      guestMessages: messages,
+      messageDraft,
+      messageSignature,
+      isMessageSubmitting,
+      isMessageSent,
       isMusicMuted,
       rsvpForm,
       isRsvpConfirmed,
@@ -238,10 +333,18 @@ export function useQuinceInvitacion(
       updateDietaryRestriction,
       toggleWillAttend,
       submitRsvp,
+      updateMessageDraft,
+      updateMessageSignature,
+      submitMessage,
     };
   }, [
     eventInfo,
     countdown,
+    messages,
+    messageDraft,
+    messageSignature,
+    isMessageSubmitting,
+    isMessageSent,
     isMusicMuted,
     rsvpForm,
     isRsvpConfirmed,
@@ -257,5 +360,8 @@ export function useQuinceInvitacion(
     updateDietaryRestriction,
     toggleWillAttend,
     submitRsvp,
+    updateMessageDraft,
+    updateMessageSignature,
+    submitMessage,
   ]);
 }

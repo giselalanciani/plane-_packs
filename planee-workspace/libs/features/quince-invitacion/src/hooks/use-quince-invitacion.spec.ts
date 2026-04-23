@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { useQuinceInvitacion } from './use-quince-invitacion';
 import { QuinceInvitationService } from '../types/quince-invitacion.types';
@@ -55,6 +55,75 @@ describe('useQuinceInvitacion', () => {
     expect(result.current.rsvpForm.adults).toBe(1);
     expect(result.current.rsvpForm.minors).toBe(1);
     expect(result.current.isMusicMuted).toBe(false);
+  });
+
+  it('should submit message with nombre y mensaje', async () => {
+    const submitMessage = jest.fn(async () => undefined);
+    const service = createMockService({ submitMessage });
+    const { result } = renderHook(() =>
+      useQuinceInvitacion(service)
+    );
+
+    act(() => {
+      result.current.updateMessageDraft('Feliz noche Fran');
+      result.current.updateMessageSignature('Emma Perez');
+    });
+
+    await act(async () => {
+      await result.current.submitMessage();
+    });
+
+    expect(submitMessage).toHaveBeenCalledWith({
+      nombre: 'Emma Perez',
+      mensaje: 'Feliz noche Fran',
+    });
+    expect(result.current.isMessageSent).toBe(true);
+    expect(result.current.messageDraft).toBe('');
+    expect(result.current.messageSignature).toBe('');
+  });
+
+  it('should submit message as Anónimo when signature is empty', async () => {
+    const submitMessage = jest.fn(async () => undefined);
+    const service = createMockService({ submitMessage });
+    const { result } = renderHook(() =>
+      useQuinceInvitacion(service)
+    );
+
+    act(() => {
+      result.current.updateMessageDraft('Mensaje sin firma');
+    });
+
+    await act(async () => {
+      await result.current.submitMessage();
+    });
+
+    expect(submitMessage).toHaveBeenCalledWith({
+      nombre: 'Anónimo',
+      mensaje: 'Mensaje sin firma',
+    });
+  });
+
+  it('should fetch messages on mount and expose approved/pending list', async () => {
+    const getMessages = jest.fn(async () => [
+      {
+        id: '1',
+        nombre: 'Ana',
+        mensaje: 'Feliz cumple',
+        aprobado: true,
+      },
+    ]);
+    const service = createMockService({ getMessages });
+
+    const { result } = renderHook(() =>
+      useQuinceInvitacion(service)
+    );
+
+    await waitFor(() => {
+      expect(getMessages).toHaveBeenCalled();
+      expect(result.current.guestMessages).toHaveLength(1);
+    });
+
+    expect(result.current.guestMessages[0]?.nombre).toBe('Ana');
   });
 
   it('should validate the name before submitting RSVP', async () => {

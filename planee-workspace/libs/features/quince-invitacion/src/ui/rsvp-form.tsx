@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef, type FormEvent } from 'react';
 import { motion } from 'motion/react';
+import { CircleCheckBig } from 'lucide-react';
 
 import { QuinceRsvpForm } from '../types/quince-invitacion.types';
 
@@ -226,7 +227,10 @@ function RsvpFormComponent({
         className="overflow-hidden rounded-xl bg-invitation-success px-3 py-2 text-center text-sm text-invitation-night"
         role="status"
       >
-        ¡Gracias! Tu asistencia fue confirmada ✨
+        <span className="inline-flex items-center gap-2">
+          ¡Gracias! Tu asistencia fue confirmada
+          <CircleCheckBig className="h-4 w-4" aria-hidden="true" />
+        </span>
       </motion.p>
     </form>
   );
