@@ -43,7 +43,7 @@ function DressCodeSectionComponent() {
                         Elegante
                     </p>
                     <p className="mt-4 text-center text-sm text-white/70 sm:text-base">
-                        Se sugiere respetar una estética acorde a la ocasión.
+                        Se sugiere evitar tonos azul y plateado para mantener la armonía de la celebración
                     </p>
 
                 </div>
