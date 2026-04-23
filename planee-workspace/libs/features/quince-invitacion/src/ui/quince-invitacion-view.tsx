@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 import { motion } from 'motion/react';
 import { Image, Music, Sparkles, Volume2, VolumeX } from 'lucide-react';
@@ -39,7 +39,8 @@ function QuinceInvitacionViewComponent({
     } = viewModel;
     const revealContainerRef = useRef<HTMLDivElement | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
-    const autoplayAttemptedRef = useRef(false);
+    const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+    const hasStartedRef = useRef(false);
 
     useEffect(() => {
         const containerElement = revealContainerRef.current;
@@ -77,6 +78,7 @@ function QuinceInvitacionViewComponent({
         };
     }, []);
 
+    // Preparar el audio al montar: preload, volumen, en silencio
     useEffect(() => {
         const audioElement = audioRef.current;
 
@@ -86,31 +88,107 @@ function QuinceInvitacionViewComponent({
 
         audioElement.preload = 'auto';
         audioElement.volume = 0.35;
-        audioElement.muted = isMusicMuted;
+        audioElement.muted = true;
+    }, []);
 
-        if (isMusicMuted) {
-            audioElement.pause();
-        }
-    }, [isMusicMuted]);
-
+    // Sincronizar estado visual con el estado real del elemento de audio
     useEffect(() => {
         const audioElement = audioRef.current;
 
-        if (!audioElement || isMusicMuted || autoplayAttemptedRef.current) {
+        if (!audioElement) {
             return;
         }
 
-        autoplayAttemptedRef.current = true;
+        const sync = () => {
+            setIsAudioPlaying(!audioElement.paused && !audioElement.ended && !audioElement.muted);
+        };
 
-        const playPromise = audioElement.play();
+        audioElement.addEventListener('play', sync);
+        audioElement.addEventListener('playing', sync);
+        audioElement.addEventListener('pause', sync);
+        audioElement.addEventListener('ended', sync);
+        audioElement.addEventListener('volumechange', sync);
 
-        if (playPromise && typeof playPromise.catch === 'function') {
-            void playPromise.catch(() => {
-                audioElement.muted = true;
+        return () => {
+            audioElement.removeEventListener('play', sync);
+            audioElement.removeEventListener('playing', sync);
+            audioElement.removeEventListener('pause', sync);
+            audioElement.removeEventListener('ended', sync);
+            audioElement.removeEventListener('volumechange', sync);
+        };
+    }, []);
+
+    // Arrancar música ante la primera interacción del usuario (tap, click o scroll)
+    useEffect(() => {
+        const startAudio = () => {
+            if (hasStartedRef.current) {
+                return;
+            }
+
+            const audioElement = audioRef.current;
+
+            if (!audioElement) {
+                return;
+            }
+
+            hasStartedRef.current = true;
+            audioElement.muted = false;
+
+            void audioElement.play().then(() => {
                 viewModel.toggleMusic();
+            }).catch(() => {
+                // El navegador bloqueó la reproducción; volvemos al estado inicial
+                audioElement.muted = true;
+                hasStartedRef.current = false;
             });
-        }
-    }, [isMusicMuted, viewModel]);
+        };
+
+        // pointerdown cubre tap en mobile y click en desktop antes del scroll
+        // touchstart cubre casos donde pointer events no están disponibles
+        // scroll en window y en el contenedor (snap-y snap-mandatory usa el contenedor)
+        const containerElement = revealContainerRef.current;
+
+        document.addEventListener('pointerdown', startAudio, { passive: true, once: true });
+        document.addEventListener('touchstart', startAudio, { passive: true, once: true });
+        window.addEventListener('scroll', startAudio, { passive: true, once: true });
+        containerElement?.addEventListener('scroll', startAudio, { passive: true, once: true });
+
+        return () => {
+            document.removeEventListener('pointerdown', startAudio);
+            document.removeEventListener('touchstart', startAudio);
+            window.removeEventListener('scroll', startAudio);
+            containerElement?.removeEventListener('scroll', startAudio);
+        };
+    }, [viewModel]);
+
+    // Pausar cuando la página queda en segundo plano o se cierra
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            const audioElement = audioRef.current;
+
+            if (!audioElement) {
+                return;
+            }
+
+            if (document.hidden) {
+                audioElement.pause();
+            } else if (!isMusicMuted && hasStartedRef.current) {
+                void audioElement.play().catch(() => undefined);
+            }
+        };
+
+        const handlePageHide = () => {
+            audioRef.current?.pause();
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('pagehide', handlePageHide);
+
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            window.removeEventListener('pagehide', handlePageHide);
+        };
+    }, [isMusicMuted]);
 
     const handleMusicToggle = useCallback(async () => {
         const audioElement = audioRef.current;
@@ -121,6 +199,7 @@ function QuinceInvitacionViewComponent({
         }
 
         if (isMusicMuted) {
+            hasStartedRef.current = true;
             audioElement.muted = false;
 
             try {
@@ -133,8 +212,8 @@ function QuinceInvitacionViewComponent({
             return;
         }
 
-        audioElement.pause();
         audioElement.muted = true;
+        audioElement.pause();
         viewModel.toggleMusic();
     }, [isMusicMuted, viewModel]);
 
@@ -150,7 +229,7 @@ function QuinceInvitacionViewComponent({
     const heroRevealClassName = 'opacity-0 translate-y-4 animate-fade-slide-in';
     const sectionFrameClassName =
         'relative snap-start px-5 py-20 sm:py-24';
-    const isPlaying = !isMusicMuted;
+    const isPlaying = !isMusicMuted && isAudioPlaying;
     const modernCardClassName =
         'rounded-[24px] border border-invitation-silver/30 bg-gradient-to-br from-white via-invitation-mist to-white shadow-[0_18px_55px_rgba(10,26,47,0.08)] backdrop-blur';
     const sectionEyebrowClassName =
@@ -176,9 +255,6 @@ function QuinceInvitacionViewComponent({
 
             <motion.button
                 type="button"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 2 }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => {

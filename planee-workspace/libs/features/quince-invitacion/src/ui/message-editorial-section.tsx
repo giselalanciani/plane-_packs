@@ -106,7 +106,6 @@ function MessageEditorialSectionComponent({
           </label>
           <textarea
             id="quince-message-editor"
-            autoFocus
             value={messageDraft}
             onChange={(event) => {
               onMessageDraftChange(event.target.value);

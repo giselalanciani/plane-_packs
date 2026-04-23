@@ -104,7 +104,7 @@ export function useQuinceInvitacion(
 ): QuinceInvitationViewModel {
   const eventInfo = useMemo(() => service.getEventInfo(), [service]);
   const [currentTime, setCurrentTime] = useState(() => Date.now());
-  const [isMusicMuted, setIsMusicMuted] = useState(false);
+  const [isMusicMuted, setIsMusicMuted] = useState(true);
   const [isRsvpConfirmed, setIsRsvpConfirmed] = useState(false);
   const [isRsvpSubmitting, setIsRsvpSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState<string | null>(null);
