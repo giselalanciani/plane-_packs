@@ -48,3 +48,7 @@ Thumbs.db
 .nx/polygraph
 vitest.config.*.timestamp*
 test-output
+
+# Firebase
+.firebase/
+firebase-debug.log
