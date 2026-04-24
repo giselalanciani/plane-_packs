@@ -568,21 +568,17 @@ function QuinceInvitacionViewComponent({
                         Te espero para compartir una noche inolvidable
                     </p>
                     <p className="font-display text-[40px] leading-[1.1]">Fran</p>
-                    <p className="text-sm text-invitation-white/70">#Mis15Fran</p>
+                    <p className="text-base tracking-[1px] text-invitation-white/70">#Mis15Fran</p>
 
-                    <div className="mt-10 p-5 text-center text-xs text-invitation-white/50">
-                        <p>
-                            Invitación digital creada por{' '}
-                            <a
-                                href="https://planee-studio.web.app/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-medium text-invitation-white/80 no-underline hover:underline"
-                            >
-                                Planeé Studio
-                            </a>{' '}
-                            ✨
-                        </p>
+                    <div className="mt-6 mb-6 text-center">
+                        <a
+                            href="https://planee-studio.web.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-6 inline-block text-[14px] tracking-[0.5px] text-invitation-white/60 no-underline transition-colors duration-200 hover:text-invitation-white/85"
+                        >
+                            Diseño por Planeé Studio
+                        </a>
                     </div>
                 </div>
             </footer>
