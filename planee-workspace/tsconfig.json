@@ -17,6 +17,12 @@
     },
     {
       "path": "./libs/features/quince-invitacion"
+    },
+    {
+      "path": "./libs/features/planee-packs"
+    },
+    {
+      "path": "./apps/planee-packs"
     }
   ]
 }

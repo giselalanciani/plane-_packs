@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: 'Outfit', sans-serif;
+		@apply bg-planee-base text-planee-text antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: 'Sora', sans-serif;
+	}
+
+	::selection {
+		@apply bg-planee-violet/25 text-planee-ink;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
