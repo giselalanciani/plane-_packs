@@ -41,6 +41,7 @@ describe('useHome', () => {
           reservationsLabel: 'Reservas',
           reservationsPhone: '+34 900 000 000',
           openingHours: 'Lun – Dom · 13:00 – 16:00 · 20:00 – 23:30',
+          address: 'Alvarado 2002, Mar del Plata',
           rights: '© 2026 · Todos los derechos reservados',
         },
         categories: [
@@ -112,6 +113,7 @@ describe('useHome', () => {
           reservationsLabel: 'Reservations',
           reservationsPhone: '+34 900 000 000',
           openingHours: 'Mon – Sun · 13:00 – 16:00 · 20:00 – 23:30',
+          address: 'Alvarado 2002, Mar del Plata',
           rights: '© 2026 · All rights reserved',
         },
         categories: [

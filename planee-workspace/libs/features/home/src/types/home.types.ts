@@ -77,9 +77,10 @@ export interface HomeFooterContent {
   titleLead: string;
   titleAccent: string;
   note: string;
-  reservationsLabel: string;
-  reservationsPhone: string;
+  reservationsLabel?: string;
+  reservationsPhone?: string;
   openingHours: string;
+  address: string;
   rights: string;
 }
 

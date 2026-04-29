@@ -521,16 +521,19 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
           </h2>
           <p className="mt-2 text-base tracking-[0.18em] text-brand-sand">{content.footer.note}</p>
 
-          <p className="mt-6 text-xl text-brand-mist sm:text-2xl">
-            <span className="text-brand-sand">{content.footer.reservationsLabel}:</span>{' '}
-            <a
-              href={`tel:${content.footer.reservationsPhone.replace(/\s+/g, '')}`}
-              className="text-brand-gold transition-colors duration-300 hover:text-brand-goldSoft"
-            >
-              {content.footer.reservationsPhone}
-            </a>
-          </p>
+          {content.footer.reservationsPhone && (
+            <p className="mt-6 text-xl text-brand-mist sm:text-2xl">
+              <span className="text-brand-sand">{content.footer.reservationsLabel}:</span>{' '}
+              <a
+                href={`tel:${content.footer.reservationsPhone.replace(/\s+/g, '')}`}
+                className="text-brand-gold transition-colors duration-300 hover:text-brand-goldSoft"
+              >
+                {content.footer.reservationsPhone}
+              </a>
+            </p>
+          )}
           <p className="mt-3 text-base text-brand-sand">{content.footer.openingHours}</p>
+          <p className="mt-2 text-base text-brand-sand">{content.footer.address}</p>
 
           <div className="mt-8 flex items-center gap-4 text-brand-line/80">
             <span className="h-px flex-1 bg-brand-line/80" />
