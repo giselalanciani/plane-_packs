@@ -31,7 +31,7 @@ describe('MessageEditorialSection', () => {
       <MessageEditorialSection
         honoreeName="Fran"
         guestMessages={[]}
-        messageDraft=""
+        messageDraft="Mensaje inicial"
         messageSignature=""
         isMessageSubmitting={false}
         isMessageSent={false}
@@ -45,7 +45,6 @@ describe('MessageEditorialSection', () => {
       screen.getByRole('heading', { name: /Dejá tu dedicatoria para este día especial/i })
     ).toBeTruthy();
     expect(screen.getByText(/Podés escribirle unas palabras y firmar como quieras/i)).toBeTruthy();
-    expect(screen.getByText(/no hay dedicatorias aprobadas/i)).toBeTruthy();
 
     fireEvent.change(screen.getByLabelText(/Tu dedicatoria/i), {
       target: { value: 'Feliz noche' },
@@ -58,6 +57,30 @@ describe('MessageEditorialSection', () => {
     expect(onMessageDraftChange).toHaveBeenCalledWith('Feliz noche');
     expect(onMessageSignatureChange).toHaveBeenCalledWith('Gise');
     expect(onSubmit).toHaveBeenCalled();
+  });
+
+  it('should show validation feedback and avoid submit when dedication is empty', () => {
+    const onSubmit = jest.fn();
+
+    render(
+      <MessageEditorialSection
+        honoreeName="Fran"
+        guestMessages={[]}
+        messageDraft=""
+        messageSignature=""
+        isMessageSubmitting={false}
+        isMessageSent={false}
+        onMessageDraftChange={jest.fn()}
+        onMessageSignatureChange={jest.fn()}
+        onSubmit={onSubmit}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Enviar dedicatoria/i }));
+
+    expect(screen.getByText(/Escribí una dedicatoria antes de enviarla/i)).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText(/Tu dedicatoria/i));
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it('should display success message when isMessageSent is true', () => {
@@ -78,7 +101,9 @@ describe('MessageEditorialSection', () => {
     expect(screen.getByText(/Gracias por tu mensaje/i)).toBeTruthy();
   });
 
-  it('should render approved messages from guests', () => {
+  it('should keep message form available when guest messages are provided', () => {
+    const onSubmit = jest.fn();
+
     render(
       <MessageEditorialSection
         honoreeName="Fran"
@@ -96,18 +121,21 @@ describe('MessageEditorialSection', () => {
             aprobado: false,
           },
         ]}
-        messageDraft=""
+        messageDraft="Feliz cumple Fran"
         messageSignature=""
         isMessageSubmitting={false}
         isMessageSent={false}
         onMessageDraftChange={jest.fn()}
         onMessageSignatureChange={jest.fn()}
-        onSubmit={jest.fn()}
+        onSubmit={onSubmit}
       />
     );
 
-    expect(screen.getByText('"Feliz cumple Fran"')).toBeTruthy();
-    expect(screen.getByText(/Ana/i)).toBeTruthy();
-    expect(screen.queryByText('"Mensaje pendiente"')).toBeNull();
+    fireEvent.change(screen.getByLabelText(/Tu dedicatoria/i), {
+      target: { value: 'Feliz cumple Fran' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar dedicatoria/i }));
+
+    expect(onSubmit).toHaveBeenCalled();
   });
 });

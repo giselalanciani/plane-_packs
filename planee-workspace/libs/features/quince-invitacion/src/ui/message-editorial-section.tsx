@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useRef, useState } from 'react';
 import { Mail, Sparkles } from 'lucide-react';
 
 import { QuinceGuestMessage } from '../types/quince-invitacion.types';
@@ -31,6 +31,8 @@ function MessageEditorialSectionComponent({
   onMessageSignatureChange,
   onSubmit,
 }: MessageEditorialSectionProps) {
+  const messageEditorRef = useRef<HTMLTextAreaElement | null>(null);
+  const [messageValidationError, setMessageValidationError] = useState<string | null>(null);
   const approvedMessages = guestMessages.filter((message) => message.aprobado);
   void approvedMessages;
 
@@ -63,6 +65,14 @@ function MessageEditorialSectionComponent({
           className="mt-8 rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-[14px] sm:mt-10"
           onSubmit={(event) => {
             event.preventDefault();
+
+            if (!messageDraft.trim()) {
+              setMessageValidationError('Escribí una dedicatoria antes de enviarla.');
+              messageEditorRef.current?.focus();
+              return;
+            }
+
+            setMessageValidationError(null);
             onSubmit();
           }}
         >
@@ -74,13 +84,23 @@ function MessageEditorialSectionComponent({
           </label>
           <textarea
             id="quince-message-editor"
+            ref={messageEditorRef}
             value={messageDraft}
             onChange={(event) => {
+              if (messageValidationError) {
+                setMessageValidationError(null);
+              }
+
               onMessageDraftChange(event.target.value);
             }}
             placeholder={`Tu mensaje para ${honoreeName}...`}
             className="h-[144px] w-full resize-none rounded-[20px] border border-white/10 bg-white/5 px-4 py-4 text-base italic leading-relaxed text-white outline-none placeholder:text-white/35 focus:border-white/25"
           />
+          {messageValidationError ? (
+            <p className="mt-2 text-sm text-red-200" role="alert">
+              {messageValidationError}
+            </p>
+          ) : null}
 
           <label
             htmlFor="quince-message-signature"

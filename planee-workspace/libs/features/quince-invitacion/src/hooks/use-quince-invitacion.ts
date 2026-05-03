@@ -257,14 +257,6 @@ export function useQuinceInvitacion(
 
   useEffect(() => {
     void fetchMessages();
-
-    const intervalId = window.setInterval(() => {
-      void fetchMessages();
-    }, 10000);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
   }, [fetchMessages]);
 
   const submitMessage = useCallback(async () => {

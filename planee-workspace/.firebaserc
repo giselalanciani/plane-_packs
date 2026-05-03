@@ -1,5 +1,26 @@
 {
   "projects": {
-    "default": "fran-15-invitation"
+    "default": "el-probador-menu"
+  },
+  "targets": {
+    "el-probador-menu": {
+      "hosting": {
+        "restaurant": [
+          "el-probador-menu"
+        ]
+      }
+    },
+    "fran-15-invitation": {
+      "hosting": {
+        "quince-invitacion": [
+          "fran-15-invitation"
+        ]
+      }
+    }
+  },
+  "etags": {},
+  "hosting": {
+    "restaurant": "el-probador-menu",
+    "quince-invitacion": "fran-15-invitation"
   }
 }

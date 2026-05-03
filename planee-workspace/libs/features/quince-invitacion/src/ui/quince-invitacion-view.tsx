@@ -575,7 +575,7 @@ function QuinceInvitacionViewComponent({
                             href="https://planee-studio.web.app/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-6 inline-block text-[14px] tracking-[0.5px] text-invitation-white/60 no-underline transition-colors duration-200 hover:text-invitation-white/85"
+                            className="mt-6 inline-block text-[14px] tracking-[0.5px] text-invitation-white/85 underline decoration-invitation-white/80 underline-offset-4 decoration-[1.5px] transition-colors duration-200 hover:text-invitation-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invitation-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-invitation-night"
                         >
                             Diseño por Planeé Studio
                         </a>
