@@ -1,0 +1,9 @@
+{
+  "name": "@org/planee-studio-landing",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/planee-studio-landing/src",
+  "projectType": "application",
+  "tags": ["type:app", "scope:planee-studio-landing"],
+  "// targets": "to see all targets run: nx show project @org/planee-studio-landing --web",
+  "targets": {}
+}

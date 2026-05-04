@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "@features/planee-studio-landing",
+  "tags": ["type:feature", "scope:planee-studio-landing"]
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Planeé Studio crea landing pages. Desarrollo web profesional con diseño responsivo y optimización SEO." />
+    <meta name="keywords" content="landing pages, desarrollo web, diseño web" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Planeé Studio" />
+    <link rel="canonical" href="https://planee-studio.web.app" />
+    <title>Planeé Studio - Diseño Digital & Desarrollo Web </title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/logo-favicon.png">
+
+    <!-- Open Graph & Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Planeé Studio - Diseño Digital & Desarrollo Web" />
+    <meta property="og:description"
+        content="Desarrollo web y landing pages. Transformamos tus ideas en soluciones digitales." />
+    <meta property="og:image" content="https://planee-studio.web.app/assets/og-planee-studio-20260218.jpg" />
+    <meta property="og:image:secure_url" content="https://planee-studio.web.app/assets/og-planee-studio-20260218.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Planee Studio - Diseño Digital & Desarrollo Web" />
+    <meta property="og:url" content="https://planee-studio.web.app" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Planeé Studio - Diseño Digital & Desarrollo Web" />
+    <meta name="twitter:description"
+        content="Desarrollo web y landing pages. Transformamos tus ideas en soluciones digitales." />
+    <meta name="twitter:image" content="https://planee-studio.web.app/assets/og-planee-studio-20260218.jpg" />
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tipografía DM Serif Text para títulos + Inter para textos -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="preload" as="image" href="./assets/backgroun_hero3.jpg" fetchpriority="high" media="(min-width: 768px)">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,0,0"
+        rel="stylesheet" />
+
+    <script>
+        (function () {
+            const BUILD_ID = '20260225_perf_cache_v17';
+            const BUILD_KEY = 'planee-build-id';
+
+            try {
+                const previousBuild = localStorage.getItem(BUILD_KEY);
+                const currentUrl = new URL(window.location.href);
+                const currentVersion = currentUrl.searchParams.get('v');
+
+                if (previousBuild && previousBuild !== BUILD_ID && currentVersion !== BUILD_ID) {
+                    localStorage.setItem(BUILD_KEY, BUILD_ID);
+
+                    if ('caches' in window) {
+                        caches.keys().then(keys => {
+                            keys.forEach(key => caches.delete(key));
+                        });
+                    }
+
+                    currentUrl.searchParams.set('v', BUILD_ID);
+                    window.location.replace(currentUrl.toString());
+                    return;
+                }
+
+                localStorage.setItem(BUILD_KEY, BUILD_ID);
+            } catch (error) {
+                console.warn('Build cache control error:', error);
+            }
+        })();
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/styles.css?v=20260225_perf_cache_v17">
+
+    <!-- Schema.org Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Planeé Studio",
+        "url": "https://planee-studio.web.app",
+        "logo": "https://planee-studio.web.app/assets/logo-favicon.png",
+        "description": "Creamos landing pages y aplicaciones web innovadoras que convierten visitas en consultas reales.",
+        "sameAs": [
+            "https://www.facebook.com/planeestudio",
+            "https://www.instagram.com/planeestudio",
+            "https://www.linkedin.com/company/planeestudio"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "url": "https://planee-studio.web.app#contacto"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <header id="siteHeader" class="site-header">
+        <div class="header-container">
+            <a href="#hero" class="logo logo--featured" aria-label="Planeé Studio">Planeé Studio</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-controls="mobileNav">
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="mobileNav" class="mobile-nav" aria-label="Navegación principal">
+                <div class="mobile-nav-top">
+                </div>
+                <a href="#beneficios">Servicios</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#proceso">Preguntas</a>
+                <a href="#contacto" class="nav-cta btn primary small">Contacto</a>
+            </nav>
+        </div>
+    </header>
+    <div id="sectionIndicator" class="section-indicator" aria-live="polite">
+        <span id="sectionTitle">Inicio</span>
+    </div>
+
+    <main class="snap-container">
+
+        <!-- HERO -->
+        <section class="section hero-impact" id="hero">
+            <div class="hero-impact-bg"></div>
+            <div class="container hero-impact-container">
+                <div class="hero-impact-left">
+                    <h1 class="hero-title fade-in">Diseño digital<br>& Desarrollo web</h1>
+                    <p class="hero-lead fade-in">Promocioná tu marca, producto o comercio con una landing accesible
+                        desde un QR.
+                    </p>
+                    <div class="hero-impact-mobile-image fade-in">
+                        <div class="hero-example-image">
+                            <img src="./assets/hero_image2.png" alt="Ejemplo de landing - Noche de Jazz" width="1200"
+                                height="830" fetchpriority="high" decoding="async" />
+                        </div>
+                    </div>
+                    <div class="hero-actions fade-in">
+                        <a href="#contacto" class="btn primary">Contame tu idea</a>
+                        <a href="#proyectos" class="btn secondary"> Ver ejemplos reales</a>
+                    </div>
+                </div>
+                <div class="hero-impact-right desktop-only fade-in">
+                    <div class="hero-example-image">
+                        <img src="./assets/hero_image2.png" alt="Ejemplo de landing - Noche de Jazz" width="1200"
+                            height="830" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-label="Bajar" role="button" tabindex="0">↓</div>
+        </section>
+
+        <!-- BENEFICIOS CLAVE -->
+        <section id="beneficios" class="section reveal" data-title="Qué incluye">
+            <div class="container reveal-from-left">
+                <div class="section-header">
+                    <h2>Nuestros Servicios</h2>
+
+                </div>
+
+                <div class="checklist-container">
+                    <div class="checklist">
+                        <div class="checklist-item reveal">
+                            <div class="check-mark">
+                                <span class="material-symbols-rounded">check</span>
+                            </div>
+                            <div class="check-content">
+                                <h3>Diseño profesional</h3>
+                                <p>Estructura visual y textos optimizados. Diseño
+                                    personalizado.</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item reveal">
+                            <div class="check-mark">
+                                <span class="material-symbols-rounded">check</span>
+                            </div>
+                            <div class="check-content">
+                                <h3>Hosting + SSL incluidos</h3>
+                                <p>Tu sitio alojado y seguro. </p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item reveal">
+                            <div class="check-mark">
+                                <span class="material-symbols-rounded">check</span>
+                            </div>
+                            <div class="check-content">
+                                <h3>WhatsApp integrado</h3>
+                                <p>Contacto inmediato con clientes.</p>
+                            </div>
+                        </div>
+
+
+
+                        <div class="checklist-item reveal">
+                            <div class="check-mark">
+                                <span class="material-symbols-rounded">check</span>
+                            </div>
+                            <div class="check-content">
+                                <h3>SEO optimizado</h3>
+                                <p>Optimización para que tu landing pueda encontrarse en Google.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item reveal">
+                            <div class="check-mark">
+                                <span class="material-symbols-rounded">check</span>
+                            </div>
+                            <div class="check-content">
+                                <h3>QR personalizado</h3>
+                                <p>Código QR único para tu landing. Fácil acceso desde cualquier dispositivo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checklist-cta">
+
+                        <a href="#contacto" class="btn btn-light">Quiero mi landing</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="proyectos" class="section reveal alt-surface" data-title="Proyectos Recientes">
+            <div class="container reveal-from-right">
+                <div class="section-header">
+                    <h2>Proyectos Recientes</h2>
+
+                </div>
+
+                <div class="projects-showcase">
+
+                    <!-- PROYECTO NUEVO: CNMP App -->
+                    <div class="project-mockup reveal">
+                        <div class="mockup-header">
+                            <h3>Productos y Marcas</h3>
+                            <p>Club Náutico Mar del Plata</p>
+                            <a href="https://app-cnmp.web.app/" class="btn primary small" target="_blank"
+                                rel="noopener">Ver</a>
+                        </div>
+                        <div class="mobile-frame">
+                            <div class="phone-notch"></div>
+                            <img class="phone-screenshot" src="./assets/screen_nautico.jpg" alt="Club Náutico MDP Hero"
+                                width="800" height="1480" loading="lazy" decoding="async" />
+                            <div class="phone-speaker"></div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- PROYECTO 2: Evento Flamenco -->
+                    <div class="project-mockup reveal">
+                        <div class="mockup-header">
+                            <h3>Shows y Arte</h3>
+                            <p>Gala de Flamenco.</p>
+                            <a href="https://alejandro-cristobal.web.app/gala-flamenco/" class="btn primary small"
+                                target="_blank" rel="noopener">Ver</a>
+                        </div>
+                        <div class="mobile-frame">
+                            <div class="phone-notch"></div>
+                            <img class="phone-screenshot" src="./assets/screen_flamenco.jpg" alt="Gala Flamenco Hero"
+                                width="800" height="1452" loading="lazy" decoding="async" />
+                            <div class="phone-speaker"></div>
+                        </div>
+                    </div>
+                    <!-- PROYECTO 1: Boda -->
+                    <div class="project-mockup reveal">
+                        <div class="mockup-header">
+                            <h3>Fiestas y Eventos</h3>
+                            <p>Invitación Digital Premium</p>
+                            <a href="https://invitacion-boda-planee-studio.web.app/boda/" class="btn primary small"
+                                target="_blank" rel="noopener">Ver</a>
+                        </div>
+                        <div class="mobile-frame">
+                            <div class="phone-notch"></div>
+                            <img class="phone-screenshot" src="./assets/screen_boda.jpg" alt="Invitación Boda"
+                                width="800" height="1450" loading="lazy" decoding="async" />
+                            <div class="phone-speaker"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <section id="proceso" class="section reveal" data-title="Preguntas Frecuentes">
+            <div class="container reveal-from-left">
+                <div class="section-header">
+                    <h2>Preguntas Frecuentes</h2>
+
+                </div>
+
+                <div class="faq-container">
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span class="faq-title">¿Cómo funciona el QR personalizado?</span>
+                            <span class="faq-icon">
+                                <i class="material-symbols-rounded">expand_more</i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Creamos un código QR único que dirige directamente a tu landing page. Es perfecto para
+                                imprimir en tarjetas, flyers, carteles o displays. Tus clientes solo necesitan escanear
+                                el código con su celular para acceder instantáneamente a tu sitio web.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span class="faq-title">¿Qué incluye el servicio?</span>
+                            <span class="faq-icon">
+                                <i class="material-symbols-rounded">expand_more</i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Diseño profesional personalizado, desarrollo responsive, hosting + SSL, integración con
+                                WhatsApp, SEO optimizado, y 2-3 rondas de revisión
+                                incluidas.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span class="faq-title">¿Necesito conocimientos técnicos?</span>
+                            <span class="faq-icon">
+                                <i class="material-symbols-rounded">expand_more</i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No, para nada. Nosotros nos encargamos de todo lo técnico: diseño, desarrollo, hosting,
+                                configuración y lanzamiento. Solo necesitás proporcionarnos tu contenido y aprobación.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span class="faq-title">¿Qué pasa después del lanzamiento?</span>
+                            <span class="faq-icon">
+                                <i class="material-symbols-rounded">expand_more</i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Incluimos soporte post-lanzamiento durante 30 días para cambios menores. Tu landing queda
+                                completamente funcional y en línea. Si necesitás actualizaciones mayores después,
+                                podemos cotizarlas por separado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="section reveal soft-contrast" data-title="Contacto">
+            <div class="container reveal-scale">
+                <h2>¿Listo para lanzar tu landing?</h2>
+
+                <div class="contact-actions">
+                    <a href="https://wa.me/5492235691133?text=Hola%2C%20quiero%20consultar%20por%20una%20landing%20web"
+                        target="_blank" class="contact-card">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.8;">Te respondo en el día</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <section class="section reveal">
+            <div class="contact-footer-divider"></div>
+            <footer class="footer modern-footer">
+                <div class="footer-content">
+                    <div class="footer-columns-grid">
+                        <!-- Columna 1: Branding -->
+                        <div class="footer-column footer-branding">
+                            <h3 class="footer-logo">Planeé <span class="footer-logo-accent">Studio</span></h3>
+                            <p class="footer-location">Landings para negocios y servicios</p>
+
+                            <!-- <div class="footer-socials">
+                                <a href="https://instagram.com/planee.studio" target="_blank"
+                             
+                      class="footer-social-link">
+                                    <span class="social-icon" aria-hidden="true">📷</span>
+                                </a>
+                            </div> -->
+
+                            <p class="footer-location" style="margin-top: 1rem;">Hecho en Mar del Plata, Argentina</p>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="footer-divider"></div>
+
+                    <!-- Footer Bottom -->
+                    <div class="footer-bottom">
+                        <div class="footer-bottom-left">
+                            <p class="footer-copyright">© 2026 Planeé Studio</p>
+                        </div>
+                        <div class="footer-bottom-right"></div>
+                    </div>
+                </div>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- CTA flotante mobile -->
+    <a class="floating-cta" href="https://wa.me/5492235691133?text=Hola%2C%20quiero%20mi%20landing" target="_blank"
+        aria-label="WhatsApp Planeé Studio">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+    <script src="./js/main.js?v=20260225_perf_cache_v17"></script>
+
+</body>
+
+</html>
