@@ -9,6 +9,9 @@ import { DISH_IMAGES } from './dish-images';
 import { HERO_BACKGROUND_IMAGE } from './hero-background';
 import { fadeUp, fadeIn, staggerContainer } from './animation-variants';
 import { AnimatedSection } from './animated-section';
+import { Icon } from './icon-map';
+import { LuChevronDown } from 'react-icons/lu';
+import { TbDiamond } from 'react-icons/tb';
 
 export interface HomeViewProps {
   viewModel: HomeViewModel;
@@ -55,7 +58,7 @@ function getNavigationLabel(currentLanguage: 'es' | 'en'): string {
  * Los estados hidden/visible siguen exactamente el patrón fadeUp del spec.
  * El boxShadow en "visible" define el valor de reposo para una transición suave al salir del hover.
  */
-const cardVariants: Variants = {
+const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
@@ -67,27 +70,27 @@ const cardVariants: Variants = {
     boxShadow: '0 20px 60px rgba(212,175,55,0.18)',
     transition: { duration: 0.3 },
   },
-};
+} as unknown as Variants;
 
 /**
  * Variante de la imagen: zoom suave al recibir el estado "hover" propagado desde el card padre.
  * Al salir del hover vuelve a scale 1.
  */
-const cardImageVariants: Variants = {
+const cardImageVariants = {
   hidden: { scale: 1 },
   visible: { scale: 1 },
   hover: { scale: 1.07, transition: { duration: 0.5, ease: 'easeOut' } },
-};
+} as unknown as Variants;
 
 /**
  * Variante del borde dorado: invisible en reposo, aparece al recibir el estado "hover" propagado.
  * Se necesitan los estados hidden/visible para que Motion lo gestione correctamente en el ciclo de vida.
  */
-const cardBorderVariants: Variants = {
+const cardBorderVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 0 },
   hover: { opacity: 0.4, transition: { duration: 0.3 } },
-};
+} as unknown as Variants;
 
 interface MenuCardProps {
   dish: MenuDish;
@@ -178,6 +181,30 @@ function MenuCard({ dish }: MenuCardProps) {
   );
 }
 
+// ─── DrinkRow ─────────────────────────────────────────────────────────────────
+
+/**
+ * Fila de bebida para el listado sin imagen.
+ * @param props Plato a renderizar como fila de bebida.
+ * @returns Fila animada con nombre y precio de la bebida.
+ */
+function DrinkRow({ dish }: MenuCardProps) {
+  return (
+    <motion.li
+      variants={fadeUp}
+      className="flex items-center justify-between gap-4 border-b border-brand-line/40 py-4 last:border-0"
+    >
+      <div className="flex items-center gap-3">
+        <span className="text-brand-gold/60 text-base" aria-hidden="true"><TbDiamond /></span>
+        <span className="text-base text-brand-mist">{dish.name}</span>
+      </div>
+      <span className="whitespace-nowrap rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-sm font-semibold text-brand-gold">
+        {dish.price}
+      </span>
+    </motion.li>
+  );
+}
+
 /**
  * Renderiza la vista presentacional del menú digital sin lógica de negocio.
  * @param props Propiedades necesarias para mostrar el contenido.
@@ -232,19 +259,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
           </div>
 
           {/* NAV */}
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-6">
-            {/* Logo / eyebrow izquierda */}
-            <motion.div
-              className="flex items-center gap-4 text-brand-gold"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-            >
-              <span className="h-px w-12 bg-brand-gold/70" />
-              <p className="text-xs font-semibold uppercase tracking-[0.38em] text-brand-gold">
-                {content.hero.eyebrow}
-              </p>
-            </motion.div>
+          <div className="flex items-center justify-end gap-4 px-4 sm:px-6">
 
             {/* Toggle de idioma */}
             <motion.div
@@ -279,20 +294,6 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
 
           {/* Contenido central del HERO */}
           <div className="flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
-            {/* Línea decorativa con año */}
-            <motion.div
-              className="flex items-center gap-4 text-brand-gold/80"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
-            >
-              <span className="h-px w-20 bg-brand-gold/50" />
-              <span className="text-sm font-semibold uppercase tracking-[0.48em]">
-                {content.hero.year}
-              </span>
-              <span className="h-px w-20 bg-brand-gold/50" />
-            </motion.div>
-
             <motion.p
               className="mt-10 text-sm uppercase tracking-[0.44em] text-brand-sand"
               initial={{ opacity: 0, y: 30 }}
@@ -370,7 +371,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
             >
               {content.hero.menuCtaLabel}
             </motion.span>
-            <motion.span
+            <motion.div
               aria-hidden="true"
               className="text-3xl leading-none"
               initial={{ opacity: 0 }}
@@ -380,8 +381,8 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
                 y: { delay: 1.2, duration: 1.6, repeat: Infinity, ease: 'easeInOut' },
               }}
             >
-              ↓
-            </motion.span>
+              <LuChevronDown />
+            </motion.div>
           </div>
         </header>
 
@@ -390,7 +391,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
           <div className="mx-auto max-w-4xl">
             <div className="flex items-center gap-4 text-brand-gold/70">
               <span className="h-px flex-1 bg-brand-gold/20" />
-              <span className="text-2xl">✦</span>
+              <TbDiamond className="text-2xl" />
               <span className="h-px flex-1 bg-brand-gold/20" />
             </div>
             <motion.p
@@ -438,9 +439,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
                         : 'border-brand-line bg-transparent text-brand-sand hover:border-brand-gold/40 hover:text-brand-goldSoft',
                     ].join(' ')}
                   >
-                    <span className="mr-2" aria-hidden="true">
-                      {icon}
-                    </span>
+                    <Icon iconKey={icon} className="mr-2 inline-flex" />
                     {label}
                   </motion.button>
                 ))}
@@ -456,7 +455,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
                   className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-gold"
                   variants={fadeUp}
                 >
-                  {activeCategory.icon} Selección actual
+                  <Icon iconKey={activeCategory.icon} className="mr-1 inline-flex" /> Selección actual
                 </motion.p>
                 <motion.h2
                   id="menu-title"
@@ -474,21 +473,40 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
               </motion.p>
             </div>
 
-            {/* Grid de cards — re-anima al cambiar categoría o idioma */}
-            <motion.div
-              key={`${currentCategoryId}-${currentLanguage}`}
-              className="mt-6 grid gap-5 lg:grid-cols-2"
-              variants={staggerContainer}
-              initial="hidden"
-              animate="visible"
-            >
-              {activeCategory.items.map((dish) => (
-                <MenuCard
-                  key={dish.id}
-                  dish={dish}
-                />
-              ))}
-            </motion.div>
+            {/* Grid de cards o listado de bebidas — re-anima al cambiar categoría o idioma */}
+            {currentCategoryId === 'drinks' ? (
+              <motion.div
+                key={`${currentCategoryId}-${currentLanguage}`}
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+              >
+                {activeCategory.subcategories?.map((sub) => (
+                  <div key={sub.id} className="mt-8 first:mt-6">
+                    <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.36em] text-brand-gold/70">
+                      {sub.label}
+                    </h3>
+                    <ul className="divide-y divide-brand-line/30 rounded-2xl border border-brand-gold/10 bg-black/20 px-4">
+                      {sub.items.map((dish) => (
+                        <DrinkRow key={dish.id} dish={dish} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`${currentCategoryId}-${currentLanguage}`}
+                className="mt-6 grid gap-5 lg:grid-cols-2"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+              >
+                {activeCategory.items.map((dish) => (
+                  <MenuCard key={dish.id} dish={dish} />
+                ))}
+              </motion.div>
+            )}
           </AnimatedSection>
         </section>
 
@@ -505,7 +523,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
               transition={{ duration: 0.6, delay: i * 0.1 }}
             >
               <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-brand-gold/20 bg-brand-surface text-3xl text-brand-gold">
-                {value.icon}
+                <Icon iconKey={value.icon} className="text-3xl" />
               </div>
               <h3 className="mt-6 text-3xl font-semibold text-brand-mist">{value.title}</h3>
               <p className="mt-4 text-lg leading-8 text-brand-sand">{value.description}</p>

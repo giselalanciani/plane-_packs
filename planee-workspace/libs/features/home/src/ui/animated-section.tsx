@@ -22,7 +22,9 @@ export function AnimatedSection({ children, ...rest }: AnimatedSectionProps) {
       variants={staggerContainer}
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
-      {...rest}
+      className={rest.className}
+      id={rest.id}
+      style={rest.style}
     >
       {children}
     </motion.div>

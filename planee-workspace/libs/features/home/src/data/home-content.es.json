@@ -1,0 +1,906 @@
+{
+  "restaurantName": "El Probador",
+  "hero": {
+    "titleLead": "Carta de",
+    "titleAccent": "Estación",
+    "description": "Ingredientes frescos de temporada, sabores que inspiran cada servicio.",
+    "menuCtaLabel": "Ver carta",
+    "bookingCtaLabel": "Reservar mesa"
+  },
+  "intro": {
+    "eyebrow": "Nuestra",
+    "titleLead": "Propuesta",
+    "titleAccent": "Gastronómica",
+    "description": "Cada plato es una celebración de los productos de la tierra en su mejor momento."
+  },
+  "values": [
+    {
+      "id": "signature-cuisine",
+      "icon": "chef-hat",
+      "title": "Cocina de Autor",
+      "description": "Técnicas modernas aplicadas a recetas de raíz con respeto absoluto por el producto."
+    },
+    {
+      "id": "seasonal-rhythm",
+      "icon": "sprout",
+      "title": "Temporada",
+      "description": "La carta cambia con las estaciones para ofrecerle lo mejor de cada época."
+    }
+  ],
+  "footer": {
+    "titleLead": "Carta de",
+    "titleAccent": "Estación",
+    "note": "Experiencia gastronómica · 2026",
+    "openingHours": "Lun – Sab · 13:00 – 16:00 · 20:00 – 23:30",
+    "address": "Alvarado 2002, Mar del Plata",
+    "rights": "© 2026 · Planeé Studio"
+  },
+  "menu": [
+    {
+      "id": "starters",
+      "label": "Entradas",
+      "description": "Sugerencias del día, picadas y platos fríos o calientes para abrir la mesa con clásicos de la casa.",
+      "icon": "leaf",
+      "secciones": [
+        {
+          "id": "starters-general",
+          "label": "Entradas",
+          "items": [
+            {
+              "id": "sugerencia-pixos-tortilla",
+              "titulo": "Pixos de tortilla con crema ácida",
+              "descripcion": "Con mortadella con pistacho y una copa de vino Rincón Famoso.",
+              "precio": "$21.000",
+              "badge": "Sugerencia",
+              "visualHint": "Tortilla · Vino",
+              "tone": "sunset"
+            },
+            {
+              "id": "sugerencia-croquetas-jamon",
+              "titulo": "Croquetas de jamón ibérico en colchón de tomates",
+              "descripcion": "Incluye una copa de vino Rincón Famoso.",
+              "precio": "$21.000",
+              "badge": "Sugerencia",
+              "visualHint": "Jamón · Tomate",
+              "tone": "cocoa"
+            },
+            {
+              "id": "sugerencia-croquetas-calabaza",
+              "titulo": "Croquetas de calabaza y naranja",
+              "descripcion": "Con muzzarella, láminas de roquefort y una copa de vino Rincón Famoso.",
+              "precio": "$21.000",
+              "badge": "Sugerencia",
+              "visualHint": "Calabaza · Queso Azul",
+              "tone": "berry"
+            },
+            {
+              "id": "picada-probador",
+              "titulo": "Picada El Probador",
+              "descripcion": "Queso gouda, provolone, queso azul, cantimpalo, mortadela con pistacho, papas cascadas, hummus, boquerones, anchoas y olivas maceradas.",
+              "precio": "$29.000",
+              "badge": "Picada",
+              "visualHint": "Quesos · Conservas",
+              "tone": "earth"
+            },
+            {
+              "id": "matambre-arrollado",
+              "titulo": "Matambre arrollado con ensalada rusa",
+              "descripcion": "Entrada clásica fría de la casa con sabor tradicional.",
+              "precio": "$15.300",
+              "badge": "Clásico",
+              "visualHint": "Matambre · Rusa",
+              "tone": "cocoa"
+            },
+            {
+              "id": "brie-quemado",
+              "titulo": "Queso brie quemado con frutos secos",
+              "descripcion": "Con hebras de cayote y jamón crudo estacionado.",
+              "precio": "$20.300",
+              "badge": "Especial",
+              "visualHint": "Brie · Cayote",
+              "tone": "sunset"
+            },
+            {
+              "id": "burrata-pesto",
+              "titulo": "Burrata con pesto genovés y tomates al vino tinto",
+              "descripcion": "Frescura cremosa y notas herbales con tomate macerado.",
+              "precio": "$21.500",
+              "badge": "Fresco",
+              "visualHint": "Burrata · Pesto",
+              "tone": "garden"
+            },
+            {
+              "id": "provoleta-pesto",
+              "titulo": "Provoleta con pesto de tomate",
+              "descripcion": "Queso fundido con base intensa y final aromático.",
+              "precio": "$15.500",
+              "badge": "Parrilla",
+              "visualHint": "Provoleta · Tomate",
+              "tone": "earth"
+            },
+            {
+              "id": "bunuelos-espinaca",
+              "titulo": "Buñuelos de espinaca con hummus de remolacha",
+              "descripcion": "Crujientes por fuera, cremosos por dentro y con toque vegetal.",
+              "precio": "$17.500",
+              "badge": "Vegetal",
+              "visualHint": "Espinaca · Hummus",
+              "tone": "garden"
+            },
+            {
+              "id": "tortilla-papa-ajies",
+              "titulo": "Tortilla de papa con ajíes en vinagre",
+              "descripcion": "Disponible con o sin cebolla, servida tibia.",
+              "precio": "$18.200",
+              "badge": "Casa",
+              "visualHint": "Papa · Ajíes",
+              "tone": "sunset"
+            },
+            {
+              "id": "faina-gratinada",
+              "titulo": "Fainá gratinada con pesto de tomate",
+              "descripcion": "Versión gratinada con perfil intenso y especiado.",
+              "precio": "$9.700",
+              "badge": "Para compartir",
+              "visualHint": "Fainá · Pesto",
+              "tone": "earth"
+            },
+            {
+              "id": "papas-morcilla-huevo",
+              "titulo": "Papas crocantes con morcilla y huevo",
+              "descripcion": "Entrada contundente con equilibrio entre crocante y untuosidad.",
+              "precio": "$13.000",
+              "badge": "Rústico",
+              "visualHint": "Papa · Morcilla",
+              "tone": "cocoa"
+            },
+            {
+              "id": "rinones-pimienta",
+              "titulo": "Riñones a la pimienta con reducción de vino tinto",
+              "descripcion": "Plato intenso con salsa reducida y especiada.",
+              "precio": "$14.000",
+              "badge": "Especial",
+              "visualHint": "Pimienta · Vino",
+              "tone": "cocoa"
+            },
+            {
+              "id": "mollejas-crocantes",
+              "titulo": "Mollejas crocantes con cremolatta de limón y hierbas",
+              "descripcion": "Cocción dorada con notas cítricas y herbales.",
+              "precio": "$19.800",
+              "badge": "Chef",
+              "visualHint": "Mollejas · Limón",
+              "tone": "sunset"
+            },
+            {
+              "id": "pixos-tortilla-papa",
+              "titulo": "Pixos de tortilla de papa",
+              "descripcion": "Versión breve para compartir o acompañar el aperitivo.",
+              "precio": "$15.000",
+              "badge": "Tapeo",
+              "visualHint": "Tortilla · Tapeo",
+              "tone": "sunset"
+            },
+            {
+              "id": "croquetas-brocoli",
+              "titulo": "Croquetas de brócoli con mayonesa de zanahoria",
+              "descripcion": "Textura suave con una salsa vegetal y fresca.",
+              "precio": "$15.300",
+              "badge": "Vegetal",
+              "visualHint": "Brócoli · Zanahoria",
+              "tone": "garden"
+            },
+            {
+              "id": "gambas-ajillo",
+              "titulo": "Gambas al ajillo",
+              "descripcion": "Gambas salteadas con ajo y un perfil clásico de taberna.",
+              "precio": "$19.500",
+              "badge": "Mar",
+              "visualHint": "Gambas · Ajo",
+              "tone": "ocean"
+            },
+            {
+              "id": "jamon-crudo-estacionado",
+              "titulo": "Jamón crudo estacionado con tomates frescos y oliva",
+              "descripcion": "Corte curado servido con acompañamiento fresco.",
+              "precio": "$15.200",
+              "badge": "Frío",
+              "visualHint": "Jamón · Oliva",
+              "tone": "cocoa"
+            },
+            {
+              "id": "lomo-atun",
+              "titulo": "Lomo de atún con palta y cebolla morada encurtida",
+              "descripcion": "Con tomates frescos y huevo para una composición completa.",
+              "precio": "$19.200",
+              "badge": "Mar",
+              "visualHint": "Atún · Palta",
+              "tone": "ocean"
+            },
+            {
+              "id": "plato-mar-del-plata",
+              "titulo": "Plato Mar del Plata",
+              "descripcion": "Langostinos, palmitos, apio, manzana y salsa de la casa.",
+              "precio": "$19.200",
+              "badge": "Costa",
+              "visualHint": "Langostinos · Manzana",
+              "tone": "ocean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains",
+      "label": "Principales",
+      "description": "Carnes, arroces y platos abundantes con perfil clásico de salón y cocina de fuego.",
+      "icon": "utensils",
+      "secciones": [
+        {
+          "id": "mains-general",
+          "label": "Principales",
+          "items": [
+            {
+              "id": "milanesa-ternera-rusa",
+              "titulo": "Milanesa de ternera con ensalada rusa",
+              "descripcion": "Versión tradicional servida con guarnición fría clásica.",
+              "precio": "$19.500",
+              "badge": "Clásico",
+              "visualHint": "Ternera · Rusa",
+              "tone": "cocoa"
+            },
+            {
+              "id": "milanesa-caballo",
+              "titulo": "Milanesa a caballo con papas cascadas",
+              "descripcion": "Con huevo arriba y papas crocantes como acompañamiento.",
+              "precio": "$21.500",
+              "badge": "Casa",
+              "visualHint": "Huevo · Papas",
+              "tone": "sunset"
+            },
+            {
+              "id": "milanesa-muzzarella",
+              "titulo": "Milanesa con muzzarella, tomate fresco y pesto",
+              "descripcion": "Acompañada con ensalada rusa para un plato completo.",
+              "precio": "$23.500",
+              "badge": "Gratinada",
+              "visualHint": "Muzzarella · Pesto",
+              "tone": "earth"
+            },
+            {
+              "id": "ojo-bife-huevo",
+              "titulo": "Ojo de bife con huevo y calabaza al horno",
+              "descripcion": "Servido con hojas de rúcula fresca.",
+              "precio": "$23.500",
+              "badge": "Parrilla",
+              "visualHint": "Bife · Calabaza",
+              "tone": "cocoa"
+            },
+            {
+              "id": "lomo-especiado",
+              "titulo": "Lomo especiado con jamón crudo crocante",
+              "descripcion": "Con papas cascadas y crema agria.",
+              "precio": "$23.500",
+              "badge": "Especial",
+              "visualHint": "Lomo · Crema Agria",
+              "tone": "cocoa"
+            },
+            {
+              "id": "risotto-limon-gambas",
+              "titulo": "Risotto al limón con gambas",
+              "descripcion": "Arroz cremoso con acidez cítrica y perfil marino.",
+              "precio": "$25.900",
+              "badge": "Arroz",
+              "visualHint": "Limón · Gambas",
+              "tone": "ocean"
+            },
+            {
+              "id": "risotto-hongos-vino",
+              "titulo": "Risotto de hongos y tomates secos al vino tinto",
+              "descripcion": "Cremoso, profundo y con final intenso.",
+              "precio": "$22.900",
+              "badge": "Favorito",
+              "visualHint": "Hongos · Vino",
+              "tone": "earth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "label": "Postres",
+      "description": "Postres caseros y quesos dulces para cerrar el servicio con un final clásico.",
+      "icon": "cake",
+      "secciones": [
+        {
+          "id": "desserts-general",
+          "label": "Postres",
+          "items": [
+            {
+              "id": "pionono-dulce-leche",
+              "titulo": "Pionono con dulce de leche quemado",
+              "descripcion": "Terminado con merengue crocante.",
+              "precio": "$6.700",
+              "badge": "Casa",
+              "visualHint": "Dulce de Leche · Merengue",
+              "tone": "cocoa"
+            },
+            {
+              "id": "strudel-manzana",
+              "titulo": "Strudel de manzana con nueces y pasas",
+              "descripcion": "Servido con crema natural.",
+              "precio": "$6.700",
+              "badge": "Horno",
+              "visualHint": "Manzana · Nueces",
+              "tone": "sunset"
+            },
+            {
+              "id": "flan-dulce-leche",
+              "titulo": "Flan con dulce de leche",
+              "descripcion": "Clásico infaltable de la casa.",
+              "precio": "$6.700",
+              "badge": "Clásico",
+              "visualHint": "Flan · Dulce de Leche",
+              "tone": "earth"
+            },
+            {
+              "id": "gouda-doble-crema-frutas",
+              "titulo": "Gouda doble crema con frutas",
+              "descripcion": "Con higos y duraznos en almíbar, peras al vino y frutillas frescas.",
+              "precio": "$8.500",
+              "badge": "Especial",
+              "visualHint": "Queso · Frutas",
+              "tone": "berry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "label": "Bebidas",
+      "description": "Aguas, cervezas, vermuts, tragos y vinos blancos, rosados y tintos para acompañar toda la carta.",
+      "icon": "wine",
+      "secciones": [
+        {
+          "id": "sin-alcohol",
+          "label": "Sin alcohol",
+          "items": [
+            {
+              "id": "agua-sin-gas",
+              "titulo": "Agua sin gas o con gas",
+              "descripcion": "Servicio individual bien fría.",
+              "precio": "$5.500",
+              "badge": "Bebida",
+              "visualHint": "Agua · Mesa",
+              "tone": "ocean"
+            },
+            {
+              "id": "aguas-saborizadas",
+              "titulo": "Aguas saborizadas",
+              "descripcion": "Opción refrescante sin alcohol.",
+              "precio": "$5.500",
+              "badge": "Bebida",
+              "visualHint": "Saborizada · Fresca",
+              "tone": "ocean"
+            },
+            {
+              "id": "soda-sifon-chico",
+              "titulo": "Soda - sifón chico",
+              "descripcion": "Formato pequeño para la mesa.",
+              "precio": "$5.500",
+              "badge": "Bebida",
+              "visualHint": "Soda · Chico",
+              "tone": "ocean"
+            },
+            {
+              "id": "soda-sifon-grande",
+              "titulo": "Soda - sifón grande",
+              "descripcion": "Formato grande para compartir.",
+              "precio": "$8.000",
+              "badge": "Bebida",
+              "visualHint": "Soda · Grande",
+              "tone": "ocean"
+            },
+            {
+              "id": "gaseosas-pepsi",
+              "titulo": "Gaseosas línea Pepsi",
+              "descripcion": "Variedad tradicional de gaseosas.",
+              "precio": "$5.500",
+              "badge": "Bebida",
+              "visualHint": "Pepsi · Clásico",
+              "tone": "ocean"
+            }
+          ]
+        },
+        {
+          "id": "cervezas",
+          "label": "Cervezas",
+          "items": [
+            {
+              "id": "cerveza-stella-litro",
+              "titulo": "Cerveza Stella litro",
+              "descripcion": "Botella grande para compartir.",
+              "precio": "$13.000",
+              "badge": "Cerveza",
+              "visualHint": "Stella · Litro",
+              "tone": "sunset"
+            },
+            {
+              "id": "cerveza-stella-lata-chica",
+              "titulo": "Cerveza Stella lata chica",
+              "descripcion": "Presentación individual.",
+              "precio": "$6.500",
+              "badge": "Cerveza",
+              "visualHint": "Stella · Chica",
+              "tone": "sunset"
+            },
+            {
+              "id": "cerveza-stella-lata-grande",
+              "titulo": "Cerveza Stella lata grande",
+              "descripcion": "Mayor volumen para acompañar platos intensos.",
+              "precio": "$9.000",
+              "badge": "Cerveza",
+              "visualHint": "Stella · Grande",
+              "tone": "sunset"
+            },
+            {
+              "id": "andes-litro",
+              "titulo": "Andes litro",
+              "descripcion": "Cerveza en formato grande para la mesa.",
+              "precio": "$11.000",
+              "badge": "Cerveza",
+              "visualHint": "Andes · Litro",
+              "tone": "sunset"
+            }
+          ]
+        },
+        {
+          "id": "vermuts",
+          "label": "Vermuts",
+          "items": [
+            {
+              "id": "ferroviario",
+              "titulo": "Ferroviario",
+              "descripcion": "Aperitivo clásico de perfil amargo.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Bitter · Clásico",
+              "tone": "cocoa"
+            },
+            {
+              "id": "fernet-coca",
+              "titulo": "Fernet con coca",
+              "descripcion": "Combinado clásico del salón.",
+              "precio": "$13.000",
+              "badge": "Aperitivo",
+              "visualHint": "Fernet · Cola",
+              "tone": "cocoa"
+            },
+            {
+              "id": "cynar",
+              "titulo": "Cynar",
+              "descripcion": "Aperitivo herbal y profundo.",
+              "precio": "$9.000",
+              "badge": "Aperitivo",
+              "visualHint": "Hierbas · Bitter",
+              "tone": "cocoa"
+            },
+            {
+              "id": "gin-tonic-merle",
+              "titulo": "Gin tonic Merlé",
+              "descripcion": "Refrescante y perfumado.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Gin · Tónica",
+              "tone": "sunset"
+            },
+            {
+              "id": "gin-tonic-beefeater",
+              "titulo": "Gin tonic Beefeater",
+              "descripcion": "Perfil seco y clásico.",
+              "precio": "$13.000",
+              "badge": "Aperitivo",
+              "visualHint": "Beefeater · Tónica",
+              "tone": "sunset"
+            },
+            {
+              "id": "gin-tonic-bombay",
+              "titulo": "Gin tonic Bombay",
+              "descripcion": "Versión aromática con botánicos marcados.",
+              "precio": "$14.000",
+              "badge": "Aperitivo",
+              "visualHint": "Bombay · Botánicos",
+              "tone": "sunset"
+            },
+            {
+              "id": "aperol-spritz",
+              "titulo": "Aperol Spritz",
+              "descripcion": "Refrescante, cítrico y ligeramente amargo.",
+              "precio": "$13.000",
+              "badge": "Aperitivo",
+              "visualHint": "Aperol · Spritz",
+              "tone": "sunset"
+            },
+            {
+              "id": "campari",
+              "titulo": "Campari",
+              "descripcion": "Clásico aperitivo italiano.",
+              "precio": "$13.000",
+              "badge": "Aperitivo",
+              "visualHint": "Campari · Bitter",
+              "tone": "cocoa"
+            },
+            {
+              "id": "cinzano-rosso",
+              "titulo": "Cinzano Rosso",
+              "descripcion": "Vermú rojo tradicional.",
+              "precio": "$9.000",
+              "badge": "Aperitivo",
+              "visualHint": "Vermú · Rosso",
+              "tone": "berry"
+            },
+            {
+              "id": "lunfa",
+              "titulo": "Lunfa",
+              "descripcion": "Etiqueta seleccionada para aperitivo.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Autor · Aperitivo",
+              "tone": "berry"
+            },
+            {
+              "id": "tempestad",
+              "titulo": "Tempestad",
+              "descripcion": "Aperitivo de carácter y final aromático.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Botánicos · Autor",
+              "tone": "cocoa"
+            },
+            {
+              "id": "la-fuerza",
+              "titulo": "La Fuerza rosso / bianco / primavera",
+              "descripcion": "Selección de vermús para servir bien frío.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Vermú · Selección",
+              "tone": "berry"
+            },
+            {
+              "id": "siete-cuatro-seis-rosso",
+              "titulo": "Siete Cuatro Seis rosso",
+              "descripcion": "Etiqueta de vermú con perfil especiado.",
+              "precio": "$11.000",
+              "badge": "Aperitivo",
+              "visualHint": "Rosso · Especias",
+              "tone": "berry"
+            },
+            {
+              "id": "rambla",
+              "titulo": "Rambla",
+              "descripcion": "Opción aperitiva de perfil amable.",
+              "precio": "$9.000",
+              "badge": "Vermut",
+              "visualHint": "Rambla · Vermú",
+              "tone": "berry"
+            }
+          ]
+        },
+        {
+          "id": "tragos",
+          "label": "Tragos",
+          "items": [
+            {
+              "id": "fernet-coca",
+              "titulo": "Fernet con coca",
+              "descripcion": "Combinado clásico del salón.",
+              "precio": "$13.000",
+              "badge": "Trago",
+              "visualHint": "Fernet · Cola",
+              "tone": "cocoa"
+            },
+            {
+              "id": "gin-tonic-merle",
+              "titulo": "Gin tonic Merlé",
+              "descripcion": "Refrescante y perfumado.",
+              "precio": "$11.000",
+              "badge": "Trago",
+              "visualHint": "Gin · Tónica",
+              "tone": "sunset"
+            },
+            {
+              "id": "gin-tonic-beefeater",
+              "titulo": "Gin tonic Beefeater",
+              "descripcion": "Perfil seco y clásico.",
+              "precio": "$13.000",
+              "badge": "Trago",
+              "visualHint": "Beefeater · Tónica",
+              "tone": "sunset"
+            },
+            {
+              "id": "gin-tonic-bombay",
+              "titulo": "Gin tonic Bombay",
+              "descripcion": "Versión aromática con botánicos marcados.",
+              "precio": "$14.000",
+              "badge": "Trago",
+              "visualHint": "Bombay · Botánicos",
+              "tone": "sunset"
+            },
+            {
+              "id": "aperol-spritz",
+              "titulo": "Aperol Spritz",
+              "descripcion": "Refrescante, cítrico y ligeramente amargo.",
+              "precio": "$13.000",
+              "badge": "Trago",
+              "visualHint": "Aperol · Spritz",
+              "tone": "sunset"
+            }
+          ]
+        },
+        {
+          "id": "vinos-blancos",
+          "label": "Vinos blancos",
+          "items": [
+            {
+              "id": "jean-riviere-blanco",
+              "titulo": "Jean Riviere",
+              "descripcion": "Vino blanco.",
+              "precio": "$11.000",
+              "badge": "Blanco",
+              "visualHint": "Blanco · Copa",
+              "tone": "garden"
+            },
+            {
+              "id": "rincon-famoso-blanco",
+              "titulo": "Rincón Famoso",
+              "descripcion": "Vino blanco de la casa.",
+              "precio": "$13.500",
+              "badge": "Blanco",
+              "visualHint": "Casa · Blanco",
+              "tone": "garden"
+            },
+            {
+              "id": "dulce-natural-norton",
+              "titulo": "Dulce Natural – Norton",
+              "descripcion": "Blanco dulce seleccionado.",
+              "precio": "$17.500",
+              "badge": "Blanco",
+              "visualHint": "Dulce · Norton",
+              "tone": "garden"
+            },
+            {
+              "id": "salentein-corte-blancas",
+              "titulo": "Salentein corte de blancas",
+              "descripcion": "Blend blanco con perfil elegante.",
+              "precio": "$19.700",
+              "badge": "Blanco",
+              "visualHint": "Blend · Blanco",
+              "tone": "garden"
+            },
+            {
+              "id": "alambrado-sauvignon-blanc",
+              "titulo": "Alambrado sauvignon blanc",
+              "descripcion": "Blanco fresco y aromático.",
+              "precio": "$19.700",
+              "badge": "Blanco",
+              "visualHint": "Sauvignon · Fresco",
+              "tone": "garden"
+            },
+            {
+              "id": "alambrado-chardonnay",
+              "titulo": "Alambrado chardonnay",
+              "descripcion": "Chardonnay con buena estructura.",
+              "precio": "$19.700",
+              "badge": "Blanco",
+              "visualHint": "Chardonnay · Estructura",
+              "tone": "garden"
+            },
+            {
+              "id": "zuccardi-serie-a-chardonnay",
+              "titulo": "Zuccardi serie A chardonnay",
+              "descripcion": "Blanco de bodega seleccionada.",
+              "precio": "$25.700",
+              "badge": "Blanco",
+              "visualHint": "Zuccardi · Chardonnay",
+              "tone": "garden"
+            },
+            {
+              "id": "salentein-reserva-chardonnay",
+              "titulo": "Salentein reserva chardonnay",
+              "descripcion": "Reserva con perfil amplio y frutado.",
+              "precio": "$25.700",
+              "badge": "Blanco",
+              "visualHint": "Reserva · Chardonnay",
+              "tone": "garden"
+            },
+            {
+              "id": "zuccardi-serie-a-torrontes",
+              "titulo": "Zuccardi serie A torrontés",
+              "descripcion": "Aromático y floral.",
+              "precio": "$24.700",
+              "badge": "Blanco",
+              "visualHint": "Torrontés · Floral",
+              "tone": "garden"
+            },
+            {
+              "id": "piatelli-reserva-torrontes",
+              "titulo": "Piatelli reserva salta torrontés",
+              "descripcion": "Blanco regional de alta expresión.",
+              "precio": "$19.700",
+              "badge": "Blanco",
+              "visualHint": "Salta · Torrontés",
+              "tone": "garden"
+            }
+          ]
+        },
+        {
+          "id": "vinos-rosados",
+          "label": "Vinos rosados",
+          "items": [
+            {
+              "id": "cavas-crianza-rosado",
+              "titulo": "Cavas de Crianza",
+              "descripcion": "Vino rosado.",
+              "precio": "$11.000",
+              "badge": "Rosado",
+              "visualHint": "Rosado · Copa",
+              "tone": "berry"
+            },
+            {
+              "id": "rincon-famoso-rosado",
+              "titulo": "Rincón Famoso – rosado de malbec",
+              "descripcion": "Rosado de malbec con perfil frutado.",
+              "precio": "$13.500",
+              "badge": "Rosado",
+              "visualHint": "Malbec · Rosado",
+              "tone": "berry"
+            },
+            {
+              "id": "punta-flecha-rose",
+              "titulo": "Punta de Flecha rosé",
+              "descripcion": "Rosé fresco y ligero.",
+              "precio": "$16.500",
+              "badge": "Rosado",
+              "visualHint": "Rosé · Fresco",
+              "tone": "berry"
+            }
+          ]
+        },
+        {
+          "id": "vinos-tintos",
+          "label": "Vinos tintos",
+          "items": [
+            {
+              "id": "salentein-pinot-noir",
+              "titulo": "Salentein reserva Pinot Noir",
+              "descripcion": "Tinto de pinot noir.",
+              "precio": "$18.500",
+              "badge": "Pinot Noir",
+              "visualHint": "Pinot · Reserva",
+              "tone": "cocoa"
+            },
+            {
+              "id": "pyros-pinot-noir",
+              "titulo": "Pyros Appellation Pinot Noir",
+              "descripcion": "Pinot noir con perfil elegante.",
+              "precio": "$18.500",
+              "badge": "Pinot Noir",
+              "visualHint": "Pyros · Pinot",
+              "tone": "cocoa"
+            },
+            {
+              "id": "jean-riviere-malbec",
+              "titulo": "Jean Riviere Malbec",
+              "descripcion": "Malbec de entrada amable.",
+              "precio": "$9.000",
+              "badge": "Malbec",
+              "visualHint": "Malbec · Copa",
+              "tone": "cocoa"
+            },
+            {
+              "id": "cavas-crianza-malbec",
+              "titulo": "Cavas de Crianza Malbec",
+              "descripcion": "Malbec de perfil clásico.",
+              "precio": "$13.500",
+              "badge": "Malbec",
+              "visualHint": "Crianza · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "rincon-famoso-malbec",
+              "titulo": "Rincón Famoso Malbec",
+              "descripcion": "Malbec de la casa.",
+              "precio": "$13.500",
+              "badge": "Malbec",
+              "visualHint": "Casa · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "zuccardi-serie-a-malbec",
+              "titulo": "Zuccardi serie A Malbec",
+              "descripcion": "Malbec de bodega reconocida.",
+              "precio": "$25.700",
+              "badge": "Malbec",
+              "visualHint": "Zuccardi · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "alambrado-malbec",
+              "titulo": "Alambrado Malbec",
+              "descripcion": "Malbec equilibrado y frutado.",
+              "precio": "$19.800",
+              "badge": "Malbec",
+              "visualHint": "Alambrado · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "gran-alambrado-malbec",
+              "titulo": "Gran Alambrado Malbec",
+              "descripcion": "Versión de mayor estructura.",
+              "precio": "$22.800",
+              "badge": "Malbec",
+              "visualHint": "Gran · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "salentein-reserva-malbec",
+              "titulo": "Salentein reserva Malbec",
+              "descripcion": "Reserva tinto con buen cuerpo.",
+              "precio": "$18.500",
+              "badge": "Malbec",
+              "visualHint": "Reserva · Tinto",
+              "tone": "cocoa"
+            },
+            {
+              "id": "norton-doc-malbec",
+              "titulo": "Norton DOC Malbec",
+              "descripcion": "Malbec clásico argentino.",
+              "precio": "$18.500",
+              "badge": "Malbec",
+              "visualHint": "DOC · Malbec",
+              "tone": "cocoa"
+            },
+            {
+              "id": "rutini-malbec",
+              "titulo": "Rutini Malbec",
+              "descripcion": "Etiqueta premium de la bodega.",
+              "precio": "$35.000",
+              "badge": "Malbec",
+              "visualHint": "Rutini · Premium",
+              "tone": "cocoa"
+            },
+            {
+              "id": "pyros-malbec",
+              "titulo": "Pyros Appellation Malbec",
+              "descripcion": "Malbec con perfil mineral y moderno.",
+              "precio": "$21.000",
+              "badge": "Malbec",
+              "visualHint": "Pyros · Mineral",
+              "tone": "cocoa"
+            },
+            {
+              "id": "trumpeter-malbec",
+              "titulo": "Trumpeter Malbec",
+              "descripcion": "Tinto joven y expresivo.",
+              "precio": "$24.800",
+              "badge": "Malbec",
+              "visualHint": "Trumpeter · Tinto",
+              "tone": "cocoa"
+            },
+            {
+              "id": "piatelli-reserva-malbec",
+              "titulo": "Piatelli reserva salta Malbec",
+              "descripcion": "Malbec salteño de carácter.",
+              "precio": "$18.900",
+              "badge": "Tinto",
+              "visualHint": "Salta · Malbec",
+              "tone": "cocoa"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

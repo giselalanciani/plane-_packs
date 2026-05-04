@@ -27,6 +27,15 @@ export interface MenuDish {
 }
 
 /**
+ * Agrupa bebidas bajo una subcategoría dentro del menú de bebidas.
+ */
+export interface DrinkSubcategory {
+  id: string;
+  label: string;
+  items: MenuDish[];
+}
+
+/**
  * Agrupa platos bajo una categoría navegable.
  */
 export interface MenuCategory {
@@ -35,6 +44,7 @@ export interface MenuCategory {
   description: string;
   icon: string;
   items: MenuDish[];
+  subcategories?: DrinkSubcategory[];
 }
 
 /**
@@ -51,8 +61,6 @@ export interface HomeValue {
  * Contenido editorial para el hero principal.
  */
 export interface HomeHeroContent {
-  eyebrow: string;
-  year: string;
   titleLead: string;
   titleAccent: string;
   description: string;

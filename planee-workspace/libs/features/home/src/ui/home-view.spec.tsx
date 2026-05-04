@@ -16,8 +16,6 @@ describe('HomeView', () => {
           content: {
             restaurantName: 'El Probador',
             hero: {
-              eyebrow: 'Carta de Estación',
-              year: '2026',
               titleLead: 'Carta de',
               titleAccent: 'Estación',
               description: 'Ingredientes frescos de temporada, sabores que inspiran cada servicio.',

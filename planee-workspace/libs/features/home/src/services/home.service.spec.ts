@@ -11,7 +11,7 @@ describe('getHomeContent', () => {
     expect(result.hero.titleAccent).toBe('Estación');
     expect(result.categories.length).toBeGreaterThan(0);
     expect(result.categories[0].items[0]?.name).toContain('Pixos');
-    expect(result.categories[3]?.items.some((item) => item.badge === 'Malbec')).toBe(true);
+    expect(result.categories[3]?.subcategories?.some((section) => section.label === 'Vinos tintos')).toBe(true);
   });
 
   /**
@@ -21,7 +21,7 @@ describe('getHomeContent', () => {
     const result = homeContentService.getHomeContent('en');
 
     expect(result.hero.titleLead).toBe('Seasonal');
-    expect(result.footer.reservationsLabel).toBe('Reservations');
+    expect(result.footer.openingHours).toContain('Mon');
     expect(result.categories[1]?.items[0]?.name).toContain('Veal milanese');
   });
 });
