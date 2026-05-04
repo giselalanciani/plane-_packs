@@ -2,39 +2,39 @@ import { PlaneePacksLandingContent, PlaneePacksService } from '../types/planee-p
 
 const LANDING_CONTENT: PlaneePacksLandingContent = {
   hero: {
-    badge: 'Diseno digital premium',
+    badge: 'Diseño digital premium',
     title: 'Invitaciones digitales que hacen que tu evento empiece antes',
     subtitle:
-      'Disenos interactivos, modernos y listos para compartir en segundos. Elegi tu experiencia, personaliza los detalles y envia todo desde tu celular.',
+      'Diseños interactivos, modernos y listos para compartir en segundos. Elegí tu experiencia, personalizá los detalles y enviá todo desde tu celular.',
     primaryCta: 'Ver ejemplos',
     secondaryCta: 'Elegir mi pack',
-    microcopy: ['Entrega rapida', 'Facil de usar', '100% online'],
+    microcopy: ['Entrega rápida', 'Fácil de usar', '100% online'],
   },
   includes: {
-    title: 'Todo lo que necesitas en un solo link',
+    title: 'Todo lo que necesitás en un solo link',
     description:
       'Olvidate de las invitaciones tradicionales. Con Planee, tus invitados reciben una experiencia completa, clara y organizada.',
     items: [
-      'Invitacion digital interactiva',
-      'Ubicacion con acceso directo a mapa',
-      'Confirmacion de asistencia (RSVP)',
-      'Secciones personalizadas segun tu evento',
+      'Invitación digital interactiva',
+      'Ubicación con acceso directo a mapa',
+      'Confirmación de asistencia (RSVP)',
+      'Secciones personalizadas según tu evento',
       'Acceso desde cualquier dispositivo',
     ],
   },
   packs: {
-    title: 'Elegi como queres vivir tu evento',
+    title: 'Elegí cómo querés vivir tu evento',
     packs: [
       {
         id: 'esencial',
         name: 'PACK ESENCIAL',
         description:
-          'Simple, elegante y directo. Ideal para resolver todo de forma rapida.',
+          'Simple, elegante y directo. Ideal para resolver todo de forma rápida.',
         includes: [
-          'Invitacion digital personalizada',
+          'Invitación digital personalizada',
           'Datos del evento',
-          'Boton de ubicacion',
-          'Confirmacion via WhatsApp',
+          'Botón de ubicación',
+          'Confirmación vía WhatsApp',
         ],
         ctaLabel: 'Elegir Esencial',
         accent: 'gold',
@@ -42,12 +42,12 @@ const LANDING_CONTENT: PlaneePacksLandingContent = {
       {
         id: 'experiencia',
         name: 'PACK EXPERIENCIA',
-        description: 'Mas interaccion, mas diseno, mas presencia.',
+        description: 'Más interacción, más diseño, más presencia.',
         includes: [
           'Todo lo del pack Esencial',
-          'Galeria de fotos o video',
+          'Galería de fotos o video',
           'Cuenta regresiva al evento',
-          'Confirmacion con formulario organizado',
+          'Confirmación con formulario organizado',
         ],
         ctaLabel: 'Elegir Experiencia',
         accent: 'warm',
@@ -60,8 +60,8 @@ const LANDING_CONTENT: PlaneePacksLandingContent = {
         includes: [
           'Todo lo del pack Experiencia',
           'Secciones personalizadas (dress code, regalos, etc.)',
-          'Animaciones y diseno avanzado',
-          'Gestion de invitados mas completa',
+          'Animaciones y diseño avanzado',
+          'Gestión de invitados más completa',
         ],
         ctaLabel: 'Elegir Signature',
         accent: 'violet',
@@ -69,47 +69,66 @@ const LANDING_CONTENT: PlaneePacksLandingContent = {
     ],
   },
   examples: {
-    title: 'Asi se ve tu invitacion',
+    title: 'Así se ve tu invitación',
     description:
-      'Cada evento es unico. Explora algunos ejemplos reales y visualiza el tuyo.',
-    buttons: ['Ver invitacion 15 anos', 'Ver casamiento', 'Ver cumple infantil'],
+      'Cada evento es único. Explorá algunos ejemplos reales y visualizá el tuyo.',
+    cards: [
+      {
+        title: '15 años',
+        subtitle: 'Brillo, personalidad y una experiencia inolvidable.',
+        buttonLabel: 'Ver invitación 15 años',
+        tone: 'violet',
+      },
+      {
+        title: 'Casamiento',
+        subtitle: 'Sofisticación premium para una celebración elegante.',
+        buttonLabel: 'Ver casamiento',
+        tone: 'gold',
+      },
+      {
+        title: 'Cumple infantil',
+        subtitle: 'Color, juego y una invitación fácil de compartir.',
+        buttonLabel: 'Ver cumple infantil',
+        tone: 'sunset',
+      },
+    ],
   },
   steps: {
     title: 'Listo en pocos pasos',
     steps: [
       {
-        title: 'Elegis tu pack',
-        description: 'Selecciona la opcion que mejor se adapte a tu evento',
+        title: 'Elegís tu pack',
+        description: 'Seleccioná la opción que mejor se adapte a tu evento',
       },
       {
-        title: 'Completas los datos',
-        description: 'Nos envias la informacion y detalles',
+        title: 'Completás los datos',
+        description: 'Nos enviás la información y detalles',
       },
       {
-        title: 'Recibis tu invitacion',
+        title: 'Recibís tu invitación',
         description: 'Lista para compartir con todos tus invitados',
       },
     ],
   },
   differential: {
-    title: 'Mas que una invitacion',
+    title: 'Más que una invitación',
     description:
       'No se trata solo de invitar. Se trata de generar una experiencia desde el primer momento.',
     items: [
-      'Diseno moderno y adaptable',
+      'Diseño moderno y adaptable',
       'Experiencia optimizada para celular',
-      'Organizacion de invitados simplificada',
-      'Imagen mas profesional de tu evento',
+      'Organización de invitados simplificada',
+      'Imagen más profesional de tu evento',
     ],
   },
   finalCta: {
-    title: 'Tu evento empieza aca',
+    title: 'Tu evento empieza acá',
     description:
-      'Elegi tu pack y empeza a compartir tu invitacion hoy mismo.',
+      'Elegí tu pack y empezá a compartir tu invitación hoy mismo.',
     button: 'Elegir mi pack',
   },
   footer: {
-    brandText: 'Planee Studio - Diseno digital para experiencias que se comparten',
+    brandText: 'Planeé Studio — Diseño digital para experiencias que se comparten',
     links: ['Ver ejemplos', 'Packs', 'Contacto'],
     copyright: '© Planee Studio',
   },

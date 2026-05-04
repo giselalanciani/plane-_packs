@@ -33,7 +33,12 @@ export interface PacksSectionContent {
 export interface ExamplesSectionContent {
   title: string;
   description: string;
-  buttons: string[];
+  cards: Array<{
+    title: string;
+    subtitle: string;
+    buttonLabel: string;
+    tone: 'gold' | 'violet' | 'sunset';
+  }>;
 }
 
 export interface StepsSectionContent {

@@ -6,7 +6,7 @@ describe('usePlaneePacks', () => {
   it('should expose content and default selected pack', () => {
     const { result } = renderHook(() => usePlaneePacks());
 
-    expect(result.current.content.packs.title).toContain('Elegi');
+    expect(result.current.content.packs.title).toContain('Elegí');
     expect(result.current.selectedPackId).toBe('experiencia');
   });
 

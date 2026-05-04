@@ -18,7 +18,7 @@ describe('PlaneePacksView', () => {
     expect(
       screen.getByText(/Invitaciones digitales que hacen que tu evento empiece antes/i)
     ).toBeTruthy();
-    expect(screen.getByText(/Todo lo que necesitas en un solo link/i)).toBeTruthy();
+    expect(screen.getByText(/Todo lo que necesitás en un solo link/i)).toBeTruthy();
     expect(screen.getByText(/Listo en pocos pasos/i)).toBeTruthy();
   });
 });

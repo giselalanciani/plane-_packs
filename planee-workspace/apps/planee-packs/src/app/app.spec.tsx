@@ -3,6 +3,11 @@ import { MemoryRouter } from 'react-router-dom';
 
 import App from './app';
 
+jest.mock('@features/planee-packs', () => ({
+  __esModule: true,
+  default: () => <div>Planee Packs Mock</div>,
+}));
+
 describe('App', () => {
   it('should render lazy feature route', async () => {
     const { findByText } = render(
@@ -11,8 +16,6 @@ describe('App', () => {
       </MemoryRouter>
     );
 
-    expect(
-      await findByText(/Invitaciones digitales que hacen que tu evento empiece antes/i)
-    ).toBeTruthy();
+    expect(await findByText(/Planee Packs Mock/i)).toBeTruthy();
   });
 });
