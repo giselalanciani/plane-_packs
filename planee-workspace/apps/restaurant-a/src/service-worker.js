@@ -1,6 +1,12 @@
-const CACHE_NAME = 'el-probador-pwa-v3';
+const CACHE_NAME = 'el-probador-pwa-v4';
 const OFFLINE_URL = '/offline.html';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.ico', OFFLINE_URL];
+const APP_SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icons/logo-favicon.png?v=20260503',
+  OFFLINE_URL,
+];
 
 const NETWORK_FIRST_DESTINATIONS = new Set(['script', 'style']);
 
