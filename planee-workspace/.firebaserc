@@ -1,6 +1,7 @@
 {
   "projects": {
-    "default": "el-probador-menu"
+    "default": "el-probador-menu",
+    "planee-studio": "planee-studio"
   },
   "targets": {
     "el-probador-menu": {
@@ -16,11 +17,19 @@
           "fran-15-invitation"
         ]
       }
+    },
+    "planee-studio": {
+      "hosting": {
+        "planee-studio-landing": [
+          "planee-studio"
+        ]
+      }
     }
   },
   "etags": {},
   "hosting": {
     "restaurant": "el-probador-menu",
-    "quince-invitacion": "fran-15-invitation"
+    "quince-invitacion": "fran-15-invitation",
+    "planee-studio-landing": "planee-studio"
   }
 }
