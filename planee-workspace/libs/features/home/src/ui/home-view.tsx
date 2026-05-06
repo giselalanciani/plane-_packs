@@ -10,7 +10,6 @@ import { HERO_BACKGROUND_IMAGE } from './hero-background';
 import { fadeUp, fadeIn, staggerContainer } from './animation-variants';
 import { AnimatedSection } from './animated-section';
 import { Icon } from './icon-map';
-import { LuChevronDown } from 'react-icons/lu';
 import { TbDiamond } from 'react-icons/tb';
 
 export interface HomeViewProps {
@@ -225,7 +224,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
   const navigationLabel = getNavigationLabel(currentLanguage);
 
   return (
-    <section className="relative overflow-hidden bg-brand-ink text-brand-mist">
+    <section className="relative overflow-x-hidden bg-brand-ink text-brand-mist">
       <VisuallyHidden.Root>{screenReaderDescription}</VisuallyHidden.Root>
 
       {/* Anillos decorativos con rotación infinita */}
@@ -360,30 +359,6 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
               </a>
             </div>
           </div>
-
-          {/* Flecha "Ver carta" con bounce infinito */}
-          <div className="flex flex-col items-center gap-2 px-4 pb-6 text-brand-gold/80 sm:px-6">
-            <motion.span
-              className="text-xs font-semibold uppercase tracking-[0.36em] text-brand-sand"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.5 }}
-            >
-              {content.hero.menuCtaLabel}
-            </motion.span>
-            <motion.div
-              aria-hidden="true"
-              className="text-3xl leading-none"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, y: [0, 8, 0] }}
-              transition={{
-                opacity: { delay: 1.2, duration: 0.5 },
-                y: { delay: 1.2, duration: 1.6, repeat: Infinity, ease: 'easeInOut' },
-              }}
-            >
-              <LuChevronDown />
-            </motion.div>
-          </div>
         </header>
 
         {/* ── INTRO / PROPUESTA ────────────────────────────────── */}
@@ -420,8 +395,8 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
         {/* ── SECCIÓN MENÚ ─────────────────────────────────────── */}
         <section id="menu" className="pb-14" aria-labelledby="menu-title">
           {/* Tabs de categoría */}
-          <AnimatedSection>
-            <div className="rounded-[2rem] border border-brand-gold/20 bg-brand-surface/80 p-3 shadow-glow backdrop-blur">
+          <AnimatedSection className="sticky top-3 z-40">
+            <div className="rounded-[2rem] border border-brand-gold/20 bg-brand-surface/85 p-3 shadow-glow backdrop-blur">
               <nav aria-label={navigationLabel} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 {content.categories.map(({ id, label, icon }) => (
                   <motion.button
@@ -448,7 +423,7 @@ function HomeViewComponent({ viewModel }: HomeViewProps) {
           </AnimatedSection>
 
           {/* Encabezado de categoría activa */}
-          <AnimatedSection className="mt-6 rounded-[2rem] border border-brand-gold/15 bg-brand-panel/85 p-4 shadow-glow sm:p-6">
+          <AnimatedSection className="mt-6 rounded-[2rem] border border-brand-gold/20 bg-brand-panel/85 p-4 shadow-glow backdrop-blur sm:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <motion.p

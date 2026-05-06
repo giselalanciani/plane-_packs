@@ -128,6 +128,9 @@ describe('HomeView', () => {
     expect(screen.getByRole('link', { name: 'Reservar mesa' })).toBeTruthy();
     expect(screen.getByText('Gazpacho de Tomate y Albahaca')).toBeTruthy();
 
+    const floatingHeader = screen.getByText('Selección actual').closest('section');
+    expect(floatingHeader?.className).toContain('sticky');
+
     fireEvent.click(screen.getByRole('button', { name: 'Bebidas' }));
     expect(onCategoryChange).toHaveBeenCalledWith('drinks');
 
