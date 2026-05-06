@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 
 import type { StudioNavContent } from '../../types/planee-studio-landing.types';
 
@@ -7,34 +8,53 @@ interface StudioHeaderProps {
 }
 
 /**
- * Cabecera pegajosa de Planee Studio con navegacion responsive.
- * Incluye menu hamburguesa para movil controlado por estado local.
- * @param props Propiedades del header con contenido de navegacion.
- * @returns Cabecera fija con nav desktop y menu movil.
+ * Cabecera fija de Planee Studio — blanca y minimalista.
+ * Transparente al inicio, sólida con sombra sutil al hacer scroll.
+ * Diseño mobile-first: hamburger en móvil, nav completa en desktop.
+ * @param props Propiedades de navegación.
+ * @returns Header fijo con transición scroll-aware.
  */
 export function StudioHeader({ nav }: StudioHeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-studio-accent/10 bg-studio-ink/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10 lg:px-14">
-        {/* Marca */}
+    <motion.header
+      initial={{ y: -16, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-studio-border bg-background/95 backdrop-blur-sm'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+        {/* Marca — tipografía mixta: sans bold + serif italic */}
         <a
           href="#inicio"
-          className="text-sm font-semibold uppercase tracking-[0.18em] text-studio-mist"
+          className="flex items-baseline gap-1.5 text-foreground transition-opacity hover:opacity-60"
+          aria-label="Planee Studio — inicio"
         >
-          {nav.brand}
+          <span className="font-body text-sm font-black leading-none tracking-tighter">Planeé</span>
+          <span className="font-display text-sm italic font-normal text-muted-foreground">Studio</span>
         </a>
 
-        {/* Navegacion desktop */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+        {/* Nav desktop */}
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
           {nav.items.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className="text-sm text-studio-mist/70 transition hover:text-studio-mist"
+              className="text-xs font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
             </a>
@@ -44,70 +64,86 @@ export function StudioHeader({ nav }: StudioHeaderProps) {
         {/* CTA desktop */}
         <a
           href={nav.ctaHref}
-          className="hidden rounded-xl bg-studio-accent px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-studio-ink transition hover:bg-studio-accentSoft md:inline-flex"
+          className="hidden rounded-full bg-primary px-5 py-2 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-80 md:inline-flex"
         >
           {nav.ctaLabel}
         </a>
 
-        {/* Boton hamburguesa para movil */}
+        {/* Hamburger mobile */}
         <button
           type="button"
           aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-studio-mist transition hover:bg-studio-mist/10 md:hidden"
+          onClick={() => setMobileOpen((p) => !p)}
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted md:hidden"
         >
-          {mobileOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M4 4l12 12M16 4L4 16"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M3 5h14M3 10h14M3 15h14"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
+          <motion.div
+            className="flex flex-col gap-1.5"
+            animate={mobileOpen ? 'open' : 'closed'}
+          >
+            <motion.span
+              className="block h-px w-5 origin-center bg-current"
+              variants={{ open: { rotate: 45, y: 4 }, closed: { rotate: 0, y: 0 } }}
+              transition={{ duration: 0.25 }}
+            />
+            <motion.span
+              className="block h-px w-5 origin-center bg-current"
+              variants={{ open: { opacity: 0 }, closed: { opacity: 1 } }}
+              transition={{ duration: 0.15 }}
+            />
+            <motion.span
+              className="block h-px w-5 origin-center bg-current"
+              variants={{ open: { rotate: -45, y: -4 }, closed: { rotate: 0, y: 0 } }}
+              transition={{ duration: 0.25 }}
+            />
+          </motion.div>
         </button>
       </div>
 
-      {/* Menu movil desplegable */}
-      {mobileOpen && (
-        <nav
-          className="border-t border-studio-accent/10 bg-studio-ink px-6 pb-6 pt-4 md:hidden"
-          aria-label="Menú móvil"
-        >
-          <ul className="space-y-4">
-            {nav.items.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={item.href}
-                  onClick={closeMobile}
-                  className="block text-base text-studio-mist/75 transition hover:text-studio-mist"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={nav.ctaHref}
-            onClick={closeMobile}
-            className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-studio-accent px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-studio-ink transition hover:bg-studio-accentSoft"
+      {/* Menú móvil */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-studio-border bg-background"
           >
-            {nav.ctaLabel}
-          </a>
-        </nav>
-      )}
-    </header>
+            <nav className="px-5 pb-7 pt-5" aria-label="Menú móvil">
+              <ul className="space-y-4">
+                {nav.items.map((item, i) => (
+                  <motion.li
+                    key={item.id}
+                    initial={{ x: -12, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: i * 0.06, duration: 0.3 }}
+                  >
+                    <a
+                      href={item.href}
+                      onClick={closeMobile}
+                      className="block text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {item.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <motion.a
+                href={nav.ctaHref}
+                onClick={closeMobile}
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.24, duration: 0.35 }}
+                className="mt-6 flex w-full items-center justify-center rounded-full bg-primary py-3.5 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-80"
+              >
+                {nav.ctaLabel}
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

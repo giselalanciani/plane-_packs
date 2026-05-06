@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 
 import type { StudioFaqContent, StudioFaqId } from '../../types/planee-studio-landing.types';
 
@@ -7,73 +8,85 @@ interface StudioFaqProps {
 }
 
 /**
- * Renderiza preguntas frecuentes como acordeon controlado por estado.
- * Solo una respuesta permanece abierta a la vez.
- * @param props Propiedades de la seccion FAQ.
- * @returns Seccion de preguntas y respuestas con interaccion accesible.
+ * Sección FAQ minimalista con acordeón de bordes horizontales.
+ * El ícono "+" rota a "×" al abrir (duration: 0.2, ease: easeOut según spec).
+ * Solo una respuesta abierta a la vez.
+ * @param props Propiedades de la sección FAQ.
+ * @returns Lista de preguntas frecuentes con interacción accesible.
  */
 export function StudioFaq({ faq }: StudioFaqProps) {
   const [openId, setOpenId] = useState<StudioFaqId | null>(null);
-
-  const toggle = (id: StudioFaqId) =>
-    setOpenId((prev) => (prev === id ? null : id));
+  const toggle = (id: StudioFaqId) => setOpenId((p) => (p === id ? null : id));
 
   return (
-    <section id="preguntas" className="px-6 py-16 sm:px-10 lg:px-14">
+    <section id="preguntas" className="bg-muted px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
       <div className="mx-auto max-w-4xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-studio-accent">FAQ</p>
-        <h2 className="mt-3 text-3xl text-studio-ink sm:text-4xl">{faq.title}</h2>
-        <p className="mt-4 text-base text-studio-ink/70 sm:text-lg">{faq.description}</p>
+        {/* Encabezado */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">FAQ</p>
+          <h2 className="mt-4 text-h2 font-body font-black text-foreground">{faq.title}</h2>
+        </motion.div>
 
-        <ul className="mt-10 space-y-3">
-          {faq.items.map((item) => {
+        {/* Lista */}
+        <ul className="mt-12 divide-y divide-studio-border border-t border-studio-border">
+          {faq.items.map((item, i) => {
             const isOpen = openId === item.id;
-
             return (
-              <li
+              <motion.li
                 key={item.id}
-                className="rounded-2xl border border-studio-accent/25 bg-white"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: i * 0.08, duration: 0.4 }}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${item.id}`}
-                  id={`faq-question-${item.id}`}
+                  aria-controls={`faq-${item.id}`}
+                  id={`faq-btn-${item.id}`}
                   onClick={() => toggle(item.id)}
-                  className="flex w-full items-center justify-between p-5 text-left text-base font-semibold text-studio-ink sm:text-lg"
+                  className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-muted-foreground"
                 >
-                  <span>{item.question}</span>
-                  <svg
-                    className={`ml-4 h-5 w-5 flex-shrink-0 text-studio-accent transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    viewBox="0 0 20 20"
-                    fill="none"
+                  <span className="text-base font-medium text-foreground sm:text-lg">
+                    {item.question}
+                  </span>
+
+                  {/* Ícono + rota a × con duration:0.2, ease:easeOut (spec) */}
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    className="shrink-0 text-2xl font-light leading-none text-foreground"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M5 8l5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                    +
+                  </motion.span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={`faq-answer-${item.id}`}
-                    role="region"
-                    aria-labelledby={`faq-question-${item.id}`}
-                    className="px-5 pb-5"
-                  >
-                    <p className="text-sm leading-relaxed text-studio-ink/75 sm:text-base">
-                      {item.answer}
-                    </p>
-                  </div>
-                )}
-              </li>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-${item.id}`}
+                      role="region"
+                      aria-labelledby={`faq-btn-${item.id}`}
+                      key={`ans-${item.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <p className="pb-7 pr-10 text-body-fluid text-muted-foreground">
+                        {item.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.li>
             );
           })}
         </ul>
@@ -81,4 +94,3 @@ export function StudioFaq({ faq }: StudioFaqProps) {
     </section>
   );
 }
-
