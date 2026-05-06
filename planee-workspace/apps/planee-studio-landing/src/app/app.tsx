@@ -11,12 +11,12 @@ const PlaneeStudioLandingFeature = lazy(
  */
 function AppLoadingFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-studio-ink px-4 text-studio-mist">
-      <div className="rounded-2xl border border-studio-accent/30 bg-studio-surface px-8 py-6">
-        <p className="text-xs uppercase tracking-[0.28em] text-studio-accentSoft">
+    <div className="flex min-h-screen items-center justify-center bg-studio-surface px-4 text-studio-ink">
+      <div className="rounded-2xl border border-studio-border bg-studio-mist px-8 py-6">
+          <p className="text-xs uppercase tracking-[0.28em] text-studio-muted">
           Planee Studio
         </p>
-        <p className="mt-2 text-lg font-semibold">Cargando experiencia...</p>
+          <p className="mt-2 text-lg font-semibold text-studio-ink">Cargando experiencia...</p>
       </div>
     </div>
   );
@@ -28,7 +28,7 @@ function AppLoadingFallback() {
  */
 export function App() {
   return (
-    <main className="min-h-screen bg-studio-mist">
+      <main className="min-h-screen bg-studio-surface">
       <Suspense fallback={<AppLoadingFallback />}>
         <Routes>
           <Route path="/" element={<PlaneeStudioLandingFeature />} />
